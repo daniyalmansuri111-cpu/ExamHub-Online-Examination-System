@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ExamHub | Online Examination Platform</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg examhub-navbar">
+    <div class="container">
+
+        <a class="navbar-brand examhub-logo" href="/">
+            <span class="logo-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </span>
+            Exam<span>Hub</span>
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar">
+
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">Features</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#how-it-works">
+                        How It Works
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-outline-primary login-btn"
+                       href="/login">
+                        Login
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="btn btn-primary register-btn"
+                       href="/register">
+                        Get Started
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero-section">
+
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-75">
+
+            <div class="col-lg-7">
+
+                <div class="hero-badge">
+                    <i class="bi bi-stars"></i>
+                    Smarter way to take exams
+                </div>
+
+                <h1 class="hero-title">
+                    Test your knowledge.
+                    <span>Unlock your potential.</span>
+                </h1>
+
+                <p class="hero-description">
+                    ExamHub is a modern online examination platform
+                    designed to make learning, testing and performance
+                    tracking simple.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="/register"
+                       class="btn btn-primary btn-lg hero-primary-btn">
+                        Start Learning
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="#how-it-works"
+                       class="hero-secondary-btn">
+                        <span class="play-icon">
+                            <i class="bi bi-play-fill"></i>
+                        </span>
+                        See how it works
+                    </a>
+
+                </div>
+
+                <div class="hero-trust">
+
+                    <div class="trust-item">
+                        <strong>100%</strong>
+                        <span>Online</span>
+                    </div>
+
+                    <div class="trust-item">
+                        <strong>24/7</strong>
+                        <span>Available</span>
+                    </div>
+
+                    <div class="trust-item">
+                        <strong>Instant</strong>
+                        <span>Results</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Dashboard Preview -->
+
+            <div class="col-lg-5">
+
+                <div class="dashboard-preview">
+
+                    <div class="preview-topbar">
+                        <div class="window-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <span class="preview-title">
+                            Student Dashboard
+                        </span>
+
+                        <i class="bi bi-three-dots"></i>
+                    </div>
+
+                    <div class="preview-body">
+
+                        <div class="preview-welcome">
+                            <div>
+                                <small>Welcome back 👋</small>
+                                <h4>Ready for your next exam?</h4>
+                            </div>
+
+                            <div class="preview-avatar">
+                                D
+                            </div>
+                        </div>
+
+                        <div class="preview-stats">
+
+                            <div class="preview-stat">
+                                <i class="bi bi-journal-check"></i>
+                                <strong>12</strong>
+                                <small>Exams</small>
+                            </div>
+
+                            <div class="preview-stat">
+                                <i class="bi bi-trophy"></i>
+                                <strong>87%</strong>
+                                <small>Average</small>
+                            </div>
+
+                            <div class="preview-stat">
+                                <i class="bi bi-check-circle"></i>
+                                <strong>9</strong>
+                                <small>Passed</small>
+                            </div>
+
+                        </div>
+
+                        <div class="preview-chart">
+
+                            <div class="chart-heading">
+                                <span>Performance</span>
+                                <span class="chart-period">
+                                    Last 7 exams
+                                </span>
+                            </div>
+
+                            <div class="fake-chart">
+                                <div style="height:45%"></div>
+                                <div style="height:65%"></div>
+                                <div style="height:52%"></div>
+                                <div style="height:78%"></div>
+                                <div style="height:60%"></div>
+                                <div style="height:88%"></div>
+                                <div style="height:95%"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features-section" id="features">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-label">
+                POWERFUL FEATURES
+            </span>
+
+            <h2>
+                Everything you need to
+                <span>perform better.</span>
+            </h2>
+
+            <p>
+                A complete examination experience for students
+                and administrators.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-stopwatch"></i>
+                    </div>
+
+                    <h4>Smart Timer</h4>
+
+                    <p>
+                        Take timed exams with a live countdown
+                        and automatic submission.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+
+                    <h4>Performance Analytics</h4>
+
+                    <p>
+                        Understand your strengths and weaknesses
+                        with detailed performance insights.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+
+                    <h4>Instant Results</h4>
+
+                    <p>
+                        Get your score, percentage and pass status
+                        immediately after submission.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <h4>Secure Exams</h4>
+
+                    <p>
+                        Role-based authentication protects
+                        student and administrator accounts.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-grid-3x3-gap"></i>
+                    </div>
+
+                    <h4>Question Palette</h4>
+
+                    <p>
+                        Navigate questions easily and mark
+                        difficult questions for review.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-phone"></i>
+                    </div>
+
+                    <h4>Fully Responsive</h4>
+
+                    <p>
+                        Access ExamHub comfortably from desktop,
+                        tablet or mobile devices.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="how-section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-label">
+                SIMPLE PROCESS
+            </span>
+
+            <h2>
+                Your exam journey in
+                <span>4 steps.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="steps-wrapper">
+
+            <div class="step-card">
+
+                <div class="step-number">01</div>
+
+                <i class="bi bi-person-plus"></i>
+
+                <h4>Create Account</h4>
+
+                <p>
+                    Register your ExamHub student account.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">02</div>
+
+                <i class="bi bi-search"></i>
+
+                <h4>Choose Exam</h4>
+
+                <p>
+                    Browse available exams and categories.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">03</div>
+
+                <i class="bi bi-pencil-square"></i>
+
+                <h4>Take Exam</h4>
+
+                <p>
+                    Answer questions within the given time.
+                </p>
+
+            </div>
+
+
+            <div class="step-line"></div>
+
+
+            <div class="step-card">
+
+                <div class="step-number">04</div>
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                <h4>See Results</h4>
+
+                <p>
+                    Get instant results and track progress.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta-section" id="about">
+
+    <div class="container">
+
+        <div class="cta-card">
+
+            <div>
+
+                <span class="section-label">
+                    READY TO BEGIN?
+                </span>
+
+                <h2>
+                    Your next achievement
+                    starts here.
+                </h2>
+
+                <p>
+                    Join ExamHub and turn every exam
+                    into an opportunity to improve.
+                </p>
+
+            </div>
+
+            <a href="/register"
+               class="btn btn-light btn-lg">
+                Create Free Account
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <a class="examhub-logo" href="/">
+                    <span class="logo-icon">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </span>
+                    Exam<span>Hub</span>
+                </a>
+
+                <p>
+                    A smarter way to learn,
+                    test and grow.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 ExamHub. Built with Java & Spring Boot.
+            </span>
+
+            <span>
+                Learn. Test. Grow. 🚀
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>

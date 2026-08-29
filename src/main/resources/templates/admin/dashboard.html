@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | ExamHub</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff 0%,
+                    #f8f7ff 50%,
+                    #f1f5f9 100%
+                );
+
+            color: #172033;
+
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           LAYOUT
+        ========================================= */
+
+        .layout {
+            display: flex;
+
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+            width: 255px;
+
+            flex-shrink: 0;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border-right: 1px solid #e2e5ef;
+
+            padding: 28px 18px;
+
+            box-shadow:
+                5px 0 25px rgba(30, 41, 59, 0.04);
+        }
+
+        .logo {
+            padding: 0 12px;
+
+            font-size: 25px;
+
+            font-weight: 900;
+
+            letter-spacing: -0.5px;
+
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #6366f1;
+        }
+
+        .brand-subtitle {
+            display: block;
+
+            margin-top: 4px;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+        }
+
+        /* =========================================
+           MENU
+        ========================================= */
+
+        .menu-title {
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            letter-spacing: 1px;
+
+            margin: 25px 12px 10px;
+        }
+
+        .menu a {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            padding: 13px 14px;
+
+            margin: 5px 0;
+
+            border-radius: 11px;
+
+            text-decoration: none;
+
+            color: #475569;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .menu a:hover {
+            background: #f1f3ff;
+
+            color: #4f46e5;
+
+            transform: translateX(3px);
+        }
+
+        .menu a.active {
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #f5f3ff
+                );
+
+            color: #4f46e5;
+
+            box-shadow:
+                inset 3px 0 0 #6366f1;
+        }
+
+        .logout {
+            margin-top: 15px !important;
+
+            color: #dc2626 !important;
+        }
+
+        .logout:hover {
+            background: #fff1f2 !important;
+
+            color: #dc2626 !important;
+        }
+
+        /* =========================================
+           CONTENT
+        ========================================= */
+
+        .content {
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 42px;
+        }
+
+        /* =========================================
+           TOP
+        ========================================= */
+
+        .top {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 32px;
+        }
+
+        .eyebrow {
+            color: #6366f1;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 8px;
+        }
+
+        .top h1 {
+            margin: 0;
+
+            font-size: 34px;
+
+            line-height: 1.2;
+
+            font-weight: 900;
+
+            letter-spacing: -0.8px;
+        }
+
+        .top p {
+            margin: 9px 0 0;
+
+            color: #64748b;
+
+            font-size: 14px;
+
+            font-weight: 500;
+        }
+
+        /* =========================================
+           ADMIN PROFILE
+        ========================================= */
+
+        .admin {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 12px 17px;
+
+            background: #ffffff;
+
+            border: 1px solid #e2e5ef;
+
+            border-radius: 12px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 6px 18px rgba(30, 41, 59, 0.04);
+        }
+
+        .admin-icon {
+            width: 34px;
+
+            height: 34px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #eef2ff;
+
+            font-size: 17px;
+        }
+
+        /* =========================================
+           STAT CARDS
+        ========================================= */
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+        .card {
+            position: relative;
+
+            overflow: hidden;
+
+            background: rgba(255, 255, 255, 0.97);
+
+            border: 1px solid #e2e5ef;
+
+            border-radius: 17px;
+
+            padding: 23px;
+
+            box-shadow:
+                0 10px 30px rgba(30, 41, 59, 0.05);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+
+            border-color: #c7d2fe;
+
+            box-shadow:
+                0 16px 35px rgba(79, 70, 229, 0.10);
+        }
+
+        .card::after {
+            content: "";
+
+            position: absolute;
+
+            right: -25px;
+
+            bottom: -35px;
+
+            width: 90px;
+
+            height: 90px;
+
+            border-radius: 50%;
+
+            background: #eef2ff;
+
+            opacity: 0.7;
+        }
+
+        .card .icon {
+            width: 44px;
+
+            height: 44px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #f5f3ff
+                );
+
+            font-size: 21px;
+
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            margin: 0;
+
+            font-size: 32px;
+
+            font-weight: 900;
+
+            letter-spacing: -0.5px;
+        }
+
+        .card p {
+            margin: 6px 0 0;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        /* =========================================
+           QUICK ACTIONS
+        ========================================= */
+
+        .section-heading {
+            margin-top: 38px;
+
+            margin-bottom: 17px;
+
+            font-size: 20px;
+
+            font-weight: 900;
+        }
+
+        .actions {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 18px;
+        }
+
+        .action {
+            position: relative;
+
+            overflow: hidden;
+
+            background: rgba(255, 255, 255, 0.97);
+
+            border: 1px solid #e2e5ef;
+
+            border-radius: 17px;
+
+            padding: 24px;
+
+            text-decoration: none;
+
+            color: #172033;
+
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .action:hover {
+            transform: translateY(-4px);
+
+            border-color: #a5b4fc;
+
+            box-shadow:
+                0 15px 32px rgba(79, 70, 229, 0.10);
+        }
+
+        .action-icon {
+            width: 43px;
+
+            height: 43px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 16px;
+
+            border-radius: 11px;
+
+            background: #f1f3ff;
+
+            font-size: 20px;
+        }
+
+        .action h3 {
+            margin: 0 0 8px;
+
+            font-size: 16px;
+
+            font-weight: 900;
+        }
+
+        .action p {
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            font-weight: 500;
+        }
+
+        .arrow {
+            position: absolute;
+
+            right: 20px;
+
+            top: 20px;
+
+            color: #6366f1;
+
+            font-size: 18px;
+
+            font-weight: 900;
+        }
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1050px) {
+
+            .sidebar {
+                width: 220px;
+            }
+
+            .content {
+                padding: 30px;
+            }
+
+            .cards {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+
+                border-right: none;
+
+                border-bottom: 1px solid #e2e5ef;
+
+                padding: 20px 15px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .menu-title {
+                margin-top: 18px;
+            }
+
+            .menu {
+                display: grid;
+
+                grid-template-columns: 1fr 1fr;
+
+                gap: 4px;
+            }
+
+            .menu a {
+                margin: 2px 0;
+            }
+
+            .content {
+                padding: 25px 15px 45px;
+            }
+
+            .top {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 18px;
+            }
+
+            .admin {
+                width: 100%;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            .top h1 {
+                font-size: 28px;
+            }
+
+            .top p {
+                font-size: 13px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .action {
+                padding: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="logo">
+
+            Exam <span>Hub</span>
+
+            <span class="brand-subtitle">
+                ADMIN PANEL
+            </span>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN
+        </div>
+
+
+        <div class="menu">
+
+
+            <a
+                href="/admin/dashboard"
+                class="active">
+
+                📊
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <a href="/admin/exams">
+
+                📝
+                <span>Manage Exams</span>
+
+            </a>
+
+
+            <a href="/admin/questions">
+
+                ❓
+                <span>Questions</span>
+
+            </a>
+
+
+            <a href="/admin/categories">
+
+                📂
+                <span>Categories</span>
+
+            </a>
+
+
+            <a href="/admin/students">
+
+                👨‍🎓
+                <span>Students</span>
+
+            </a>
+
+
+        </div>
+
+
+        <div class="menu-title">
+            ACCOUNT
+        </div>
+
+
+        <div class="menu">
+
+
+            <a
+                href="/logout"
+                class="logout">
+
+                🚪
+                <span>Logout</span>
+
+            </a>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =========================================
+         CONTENT
+    ========================================== -->
+
+    <main class="content">
+
+
+        <!-- TOP -->
+
+        <div class="top">
+
+
+            <div>
+
+                <div class="eyebrow">
+                    EXAMHUB ADMIN
+                </div>
+
+                <h1>
+                    Admin Dashboard 👋
+                </h1>
+
+                <p>
+                    Manage your ExamHub platform from one place.
+                </p>
+
+            </div>
+
+
+            <div class="admin">
+
+
+                <div class="admin-icon">
+                    👤
+                </div>
+
+
+                <strong
+                    th:text="${admin.fullName}">
+
+                    Admin
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             STATISTICS
+        ====================================== -->
+
+        <div class="cards">
+
+
+            <!-- USERS -->
+
+            <div class="card">
+
+                <div class="icon">
+                    👨‍🎓
+                </div>
+
+                <h2
+                    th:text="${totalUsers}">
+
+                    0
+
+                </h2>
+
+                <p>
+                    Total Users
+                </p>
+
+            </div>
+
+
+
+            <!-- EXAMS -->
+
+            <div class="card">
+
+                <div class="icon">
+                    📝
+                </div>
+
+                <h2
+                    th:text="${totalExams}">
+
+                    0
+
+                </h2>
+
+                <p>
+                    Total Exams
+                </p>
+
+            </div>
+
+
+
+            <!-- ATTEMPTS -->
+
+            <div class="card">
+
+                <div class="icon">
+                    📋
+                </div>
+
+                <h2
+                    th:text="${totalAttempts}">
+
+                    0
+
+                </h2>
+
+                <p>
+                    Total Attempts
+                </p>
+
+            </div>
+
+
+
+            <!-- RESULTS -->
+
+            <div class="card">
+
+                <div class="icon">
+                    🏆
+                </div>
+
+                <h2
+                    th:text="${totalResults}">
+
+                    0
+
+                </h2>
+
+                <p>
+                    Total Results
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =====================================
+             QUICK ACTIONS
+        ====================================== -->
+
+        <div class="section-heading">
+            Quick Actions
+        </div>
+
+
+        <div class="actions">
+
+
+            <!-- MANAGE EXAMS -->
+
+            <a
+                href="/admin/exams"
+                class="action">
+
+                <span class="arrow">
+                    →
+                </span>
+
+                <div class="action-icon">
+                    📝
+                </div>
+
+                <h3>
+                    Manage Exams
+                </h3>
+
+                <p>
+                    Create, edit, publish and close examinations.
+                </p>
+
+            </a>
+
+
+
+            <!-- QUESTIONS -->
+
+            <a
+                href="/admin/questions"
+                class="action">
+
+                <span class="arrow">
+                    →
+                </span>
+
+                <div class="action-icon">
+                    ❓
+                </div>
+
+                <h3>
+                    Manage Questions
+                </h3>
+
+                <p>
+                    Add questions and multiple-choice options.
+                </p>
+
+            </a>
+
+
+
+            <!-- STUDENTS -->
+
+            <a
+                href="/admin/students"
+                class="action">
+
+                <span class="arrow">
+                    →
+                </span>
+
+                <div class="action-icon">
+                    👨‍🎓
+                </div>
+
+                <h3>
+                    Manage Students
+                </h3>
+
+                <p>
+                    View registered students and their activity.
+                </p>
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

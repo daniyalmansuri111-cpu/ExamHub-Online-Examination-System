@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Question | ExamHub</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff 0%,
+                    #f8f7ff 50%,
+                    #f1f5f9 100%
+                );
+
+            color: #172033;
+
+            min-height: 100vh;
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+            width: 100%;
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            padding: 45px 20px 70px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            color: #6366f1;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            letter-spacing: 1.2px;
+
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 0;
+
+            font-size: 34px;
+
+            line-height: 1.2;
+
+            font-weight: 900;
+
+            letter-spacing: -0.7px;
+        }
+
+        .subtitle {
+            margin-top: 9px;
+
+            color: #64748b;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        .back {
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 12px 18px;
+
+            background: #ffffff;
+
+            border: 1px solid #dfe3f0;
+
+            border-radius: 11px;
+
+            color: #4f46e5;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            white-space: nowrap;
+
+            transition: all 0.2s ease;
+        }
+
+        .back:hover {
+            transform: translateY(-2px);
+
+            border-color: #a5b4fc;
+
+            box-shadow:
+                0 8px 20px rgba(79, 70, 229, 0.10);
+        }
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+
+            border: 1px solid #e2e5ef;
+
+            border-radius: 22px;
+
+            padding: 34px;
+
+            box-shadow:
+                0 18px 45px rgba(30, 41, 59, 0.08);
+        }
+
+        /* =========================
+           EXAM NAME
+        ========================= */
+
+        .exam-name {
+            display: flex;
+
+            align-items: center;
+
+            padding: 14px 16px;
+
+            margin-bottom: 28px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #f5f3ff
+                );
+
+            border: 1px solid #e0e7ff;
+
+            border-radius: 12px;
+
+            color: #4f46e5;
+
+            font-size: 13px;
+
+            font-weight: 900;
+        }
+
+        /* =========================
+           FORM GRID
+        ========================= */
+
+        .grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 21px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        /* =========================
+           LABELS
+        ========================= */
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #334155;
+
+            font-size: 13px;
+
+            font-weight: 900;
+        }
+
+        .required {
+            color: #ef4444;
+
+            font-weight: 900;
+        }
+
+        /* =========================
+           INPUTS
+        ========================= */
+
+        input,
+        textarea,
+        select {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #d8deea;
+
+            border-radius: 11px;
+
+            outline: none;
+
+            background: #ffffff;
+
+            color: #172033;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        input:hover,
+        textarea:hover,
+        select:hover {
+            border-color: #b8c0d2;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+
+            border-color: #6366f1;
+
+            box-shadow:
+                0 0 0 4px rgba(99, 102, 241, 0.10);
+        }
+
+        textarea {
+
+            min-height: 120px;
+
+            resize: vertical;
+
+            line-height: 1.6;
+        }
+
+        /* =========================
+           OPTIONS SECTION
+        ========================= */
+
+        .options {
+
+            margin-top: 32px;
+
+            padding-top: 28px;
+
+            border-top: 1px solid #edf0f5;
+        }
+
+        .options-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 22px;
+        }
+
+        .options h2 {
+
+            margin: 0;
+
+            color: #1e293b;
+
+            font-size: 21px;
+
+            font-weight: 900;
+
+            letter-spacing: -0.3px;
+        }
+
+        .options-subtitle {
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        /* =========================
+           OPTION
+        ========================= */
+
+        .option {
+
+            margin-bottom: 16px;
+
+            padding: 17px;
+
+            background: #fafbff;
+
+            border: 1px solid #e5e9f2;
+
+            border-radius: 13px;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .option:hover {
+
+            border-color: #c7d2fe;
+
+            box-shadow:
+                0 7px 18px rgba(79, 70, 229, 0.05);
+        }
+
+        .option-label {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 8px;
+        }
+
+        .option-number {
+
+            color: #4f46e5;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            letter-spacing: 0.5px;
+        }
+
+        .current-correct {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 5px 9px;
+
+            background: #ecfdf5;
+
+            border: 1px solid #bbf7d0;
+
+            border-radius: 20px;
+
+            color: #15803d;
+
+            font-size: 10px;
+
+            font-weight: 900;
+        }
+
+        /* =========================
+           CORRECT ANSWER
+        ========================= */
+
+        .correct-box {
+
+            margin-top: 24px;
+
+            padding: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f8f7ff,
+                    #eef2ff
+                );
+
+            border: 1px solid #e0e7ff;
+
+            border-radius: 13px;
+        }
+
+        .correct-box label {
+
+            color: #4338ca;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .actions {
+
+            margin-top: 30px;
+
+            padding-top: 25px;
+
+            border-top: 1px solid #edf0f5;
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 12px;
+        }
+
+        .btn {
+
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 13px 21px;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           CANCEL
+        ========================= */
+
+        .cancel {
+
+            background: #eef2f7;
+
+            color: #475569;
+        }
+
+        .cancel:hover {
+
+            background: #e2e8f0;
+
+            box-shadow:
+                0 7px 18px rgba(71, 85, 105, 0.10);
+        }
+
+        /* =========================
+           SAVE
+        ========================= */
+
+        .save {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            color: #ffffff;
+
+            box-shadow:
+                0 8px 20px rgba(79, 70, 229, 0.20);
+        }
+
+        .save:hover {
+
+            box-shadow:
+                0 12px 25px rgba(79, 70, 229, 0.30);
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .page {
+                padding: 25px 12px 50px;
+            }
+
+            .header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 18px;
+            }
+
+            .back {
+
+                width: 100%;
+
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .card {
+
+                padding: 22px 18px;
+
+                border-radius: 18px;
+            }
+
+            .grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .options-header {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 5px;
+            }
+
+            .actions {
+
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+
+                width: 100%;
+
+                text-align: center;
+            }
+
+        }
+
+        @media (max-width: 420px) {
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .options h2 {
+                font-size: 19px;
+            }
+
+            input,
+            textarea,
+            select {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<main class="page">
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <div class="header">
+
+
+        <div>
+
+            <div class="brand">
+                EXAMHUB ADMIN
+            </div>
+
+            <h1>
+                Edit Question ✏️
+            </h1>
+
+            <div
+                class="subtitle"
+                th:text="${question.exam.title}">
+
+                Java Fundamentals
+
+            </div>
+
+        </div>
+
+
+        <a
+            th:href="@{'/admin/questions/' + ${question.exam.id}}"
+            class="back">
+
+            ← Back to Questions
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         CARD
+    ========================= -->
+
+    <div class="card">
+
+
+        <!-- EXAM -->
+
+        <div
+            class="exam-name"
+            th:text="${'Exam: ' + question.exam.title}">
+
+            Exam: Java Fundamentals
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form
+            method="post"
+            th:action="@{'/admin/questions/edit/' + ${question.id}}">
+
+
+            <!-- =========================
+                 QUESTION DETAILS
+            ========================= -->
+
+            <div class="grid">
+
+
+                <!-- QUESTION -->
+
+                <div class="full">
+
+                    <label>
+
+                        Question
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <textarea
+                        name="questionText"
+                        required
+                        th:text="${question.questionText}">
+                    </textarea>
+
+                </div>
+
+
+
+                <!-- EXPLANATION -->
+
+                <div class="full">
+
+                    <label>
+                        Explanation
+                    </label>
+
+                    <textarea
+                        name="explanation"
+                        th:text="${question.explanation}">
+                    </textarea>
+
+                </div>
+
+
+
+                <!-- MARKS -->
+
+                <div>
+
+                    <label>
+
+                        Marks
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="number"
+                        name="marks"
+                        min="1"
+                        required
+                        th:value="${question.marks}">
+
+                </div>
+
+
+
+                <!-- QUESTION ORDER -->
+
+                <div>
+
+                    <label>
+
+                        Question Order
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="number"
+                        name="questionOrder"
+                        min="1"
+                        required
+                        th:value="${question.questionOrder}">
+
+                </div>
+
+
+
+                <!-- DIFFICULTY -->
+
+                <div>
+
+                    <label>
+
+                        Difficulty
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <select
+                        name="difficulty"
+                        required>
+
+                        <option
+                            value="EASY"
+                            th:selected="${question.difficulty.name() == 'EASY'}">
+
+                            Easy
+
+                        </option>
+
+                        <option
+                            value="MEDIUM"
+                            th:selected="${question.difficulty.name() == 'MEDIUM'}">
+
+                            Medium
+
+                        </option>
+
+                        <option
+                            value="HARD"
+                            th:selected="${question.difficulty.name() == 'HARD'}">
+
+                            Hard
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 OPTIONS
+            ========================= -->
+
+            <div class="options">
+
+
+                <div class="options-header">
+
+                    <h2>
+                        Answer Options
+                    </h2>
+
+                    <div class="options-subtitle">
+                        Select the correct answer below
+                    </div>
+
+                </div>
+
+
+
+                <!-- OPTION A -->
+
+                <div
+                    class="option"
+                    th:if="${options.size() >= 1}">
+
+
+                    <div class="option-label">
+
+                        <span class="option-number">
+                            OPTION A
+                        </span>
+
+
+                        <span
+                            class="current-correct"
+                            th:if="${options.get(0).correct}">
+
+                            ✓ Current Correct
+
+                        </span>
+
+                    </div>
+
+
+                    <input
+                        type="text"
+                        name="option1"
+                        required
+                        th:value="${options.get(0).optionText}">
+
+                </div>
+
+
+
+                <!-- OPTION B -->
+
+                <div
+                    class="option"
+                    th:if="${options.size() >= 2}">
+
+
+                    <div class="option-label">
+
+                        <span class="option-number">
+                            OPTION B
+                        </span>
+
+
+                        <span
+                            class="current-correct"
+                            th:if="${options.get(1).correct}">
+
+                            ✓ Current Correct
+
+                        </span>
+
+                    </div>
+
+
+                    <input
+                        type="text"
+                        name="option2"
+                        required
+                        th:value="${options.get(1).optionText}">
+
+                </div>
+
+
+
+                <!-- OPTION C -->
+
+                <div
+                    class="option"
+                    th:if="${options.size() >= 3}">
+
+
+                    <div class="option-label">
+
+                        <span class="option-number">
+                            OPTION C
+                        </span>
+
+
+                        <span
+                            class="current-correct"
+                            th:if="${options.get(2).correct}">
+
+                            ✓ Current Correct
+
+                        </span>
+
+                    </div>
+
+
+                    <input
+                        type="text"
+                        name="option3"
+                        required
+                        th:value="${options.get(2).optionText}">
+
+                </div>
+
+
+
+                <!-- OPTION D -->
+
+                <div
+                    class="option"
+                    th:if="${options.size() >= 4}">
+
+
+                    <div class="option-label">
+
+                        <span class="option-number">
+                            OPTION D
+                        </span>
+
+
+                        <span
+                            class="current-correct"
+                            th:if="${options.get(3).correct}">
+
+                            ✓ Current Correct
+
+                        </span>
+
+                    </div>
+
+
+                    <input
+                        type="text"
+                        name="option4"
+                        required
+                        th:value="${options.get(3).optionText}">
+
+                </div>
+
+
+
+                <!-- =========================
+                     CORRECT ANSWER
+                ========================= -->
+
+                <div class="correct-box">
+
+
+                    <label>
+                        Correct Answer
+                        <span class="required">*</span>
+                    </label>
+
+
+                    <select
+                        name="correctOption"
+                        required>
+
+
+                        <option
+                            value="1"
+                            th:selected="${options.size() >= 1 and options.get(0).correct}">
+
+                            A
+
+                        </option>
+
+
+                        <option
+                            value="2"
+                            th:selected="${options.size() >= 2 and options.get(1).correct}">
+
+                            B
+
+                        </option>
+
+
+                        <option
+                            value="3"
+                            th:selected="${options.size() >= 3 and options.get(2).correct}">
+
+                            C
+
+                        </option>
+
+
+                        <option
+                            value="4"
+                            th:selected="${options.size() >= 4 and options.get(3).correct}">
+
+                            D
+
+                        </option>
+
+
+                    </select>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 BUTTONS
+            ========================= -->
+
+            <div class="actions">
+
+
+                <a
+                    th:href="@{'/admin/questions/' + ${question.exam.id}}"
+                    class="btn cancel">
+
+                    Cancel
+
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn save">
+
+                    Update Question ✓
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

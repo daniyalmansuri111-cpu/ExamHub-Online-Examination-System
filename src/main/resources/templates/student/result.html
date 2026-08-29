@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Result | ExamHub</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f6f8ff 0%,
+                    #f4f7ff 50%,
+                    #faf7ff 100%
+                );
+
+            color: #172033;
+        }
+
+        /* =========================================
+           HEADER
+        ========================================== */
+
+        .header {
+
+            height: 72px;
+
+            background: rgba(255,255,255,.96);
+
+            border-bottom: 1px solid #e3e8f0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 32px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            backdrop-filter: blur(14px);
+
+            box-shadow:
+                0 6px 22px rgba(30,41,59,.05);
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 18px;
+
+            font-weight: 900;
+        }
+
+
+        .brand-icon {
+
+            width: 39px;
+
+            height: 39px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315bea,
+                    #6845ed
+                );
+
+            color: white;
+
+            box-shadow:
+                0 7px 18px rgba(49,91,234,.22);
+        }
+
+
+        .brand-text span {
+
+            color: #315bea;
+        }
+
+
+        .header-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 9px 14px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            color: #315bea;
+
+            background: #eef3ff;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            transition: .2s ease;
+        }
+
+
+        .header-link:hover {
+
+            background: #315bea;
+
+            color: white;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           PAGE
+        ========================================== */
+
+        .page {
+
+            max-width: 980px;
+
+            margin: auto;
+
+            padding: 38px 20px 55px;
+        }
+
+
+        /* =========================================
+           RESULT HERO
+        ========================================== */
+
+        .result-card {
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: rgba(255,255,255,.97);
+
+            border: 1px solid #e1e6f0;
+
+            border-radius: 24px;
+
+            padding: 45px 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 12px 38px rgba(30,41,59,.06);
+
+            margin-bottom: 18px;
+
+            animation: fadeUp .5s ease;
+        }
+
+
+        .result-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            border-radius: 50%;
+
+            background: #eef3ff;
+
+            top: -90px;
+
+            left: -70px;
+
+            opacity: .8;
+        }
+
+
+        .result-card::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 170px;
+
+            height: 170px;
+
+            border-radius: 50%;
+
+            background: #f1eaff;
+
+            right: -70px;
+
+            bottom: -90px;
+
+            opacity: .7;
+        }
+
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(14px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================================
+           RESULT ICON
+        ========================================== */
+
+        .result-icon {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: 82px;
+
+            height: 82px;
+
+            border-radius: 50%;
+
+            display: grid;
+
+            place-items: center;
+
+            margin: 0 auto 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eaf8ef,
+                    #dff7e8
+                );
+
+            color: #16a34a;
+
+            font-size: 34px;
+
+            box-shadow:
+                0 8px 22px rgba(22,163,74,.12);
+
+            animation:
+                iconPop .5s ease;
+        }
+
+
+        .result-icon.failed {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff0f0,
+                    #ffe4e4
+                );
+
+            color: #dc2626;
+
+            box-shadow:
+                0 8px 22px rgba(220,38,38,.10);
+        }
+
+
+        @keyframes iconPop {
+
+            from {
+
+                opacity: 0;
+
+                transform: scale(.75);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: scale(1);
+            }
+        }
+
+
+        /* =========================================
+           TITLE
+        ========================================== */
+
+        .result-title {
+
+            position: relative;
+
+            z-index: 2;
+
+            margin: 0;
+
+            font-size: 29px;
+
+            font-weight: 950;
+
+            letter-spacing: -.5px;
+        }
+
+
+        .exam-name {
+
+            position: relative;
+
+            z-index: 2;
+
+            margin-top: 9px;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           SCORE
+        ========================================== */
+
+        .score-container {
+
+            position: relative;
+
+            z-index: 2;
+
+            margin: 30px auto 22px;
+        }
+
+
+        .score {
+
+            font-size: 56px;
+
+            line-height: 1;
+
+            font-weight: 950;
+
+            letter-spacing: -1px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315bea,
+                    #6845ed
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+        }
+
+
+        .score-label {
+
+            margin-top: 10px;
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .percentage {
+
+            margin-top: 11px;
+
+            font-size: 21px;
+
+            font-weight: 950;
+
+            color: #172033;
+        }
+
+
+        /* =========================================
+           STATUS
+        ========================================== */
+
+        .status {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 10px 19px;
+
+            border-radius: 30px;
+
+            background: #eaf8ef;
+
+            color: #15803d;
+
+            font-size: 10px;
+
+            font-weight: 950;
+
+            border: 1px solid #ccefd8;
+        }
+
+
+        .status.failed {
+
+            background: #fff0f0;
+
+            color: #dc2626;
+
+            border-color: #ffd4d4;
+        }
+
+
+        .completed {
+
+            position: relative;
+
+            z-index: 2;
+
+            margin-top: 17px;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           STATISTICS
+        ========================================== */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 13px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .stat-card {
+
+            background: rgba(255,255,255,.97);
+
+            border: 1px solid #e1e6f0;
+
+            border-radius: 17px;
+
+            padding: 22px 12px;
+
+            text-align: center;
+
+            box-shadow:
+                0 7px 22px rgba(30,41,59,.035);
+
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease,
+                border-color .2s ease;
+        }
+
+
+        .stat-card:hover {
+
+            transform: translateY(-4px);
+
+            border-color: #cdd8ff;
+
+            box-shadow:
+                0 12px 28px rgba(49,91,234,.09);
+        }
+
+
+        .stat-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            display: grid;
+
+            place-items: center;
+
+            margin: 0 auto 11px;
+
+            border-radius: 11px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef3ff,
+                    #f1edff
+                );
+
+            color: #315bea;
+
+            font-size: 16px;
+        }
+
+
+        .stat-value {
+
+            font-size: 21px;
+
+            font-weight: 950;
+        }
+
+
+        .stat-label {
+
+            margin-top: 5px;
+
+            color: #64748b;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           DETAILS
+        ========================================== */
+
+        .details {
+
+            background: rgba(255,255,255,.97);
+
+            border: 1px solid #e1e6f0;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 8px 25px rgba(30,41,59,.035);
+        }
+
+
+        .details-header {
+
+            padding: 22px 25px;
+
+            border-bottom: 1px solid #edf0f5;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #fafbff,
+                    #ffffff
+                );
+        }
+
+
+        .details-header h2 {
+
+            margin: 0;
+
+            font-size: 16px;
+
+            font-weight: 950;
+        }
+
+
+        .details-body {
+
+            padding: 22px 25px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 0 35px;
+        }
+
+
+        .detail {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 15px 0;
+
+            border-bottom: 1px solid #f0f2f6;
+        }
+
+
+        .detail-label {
+
+            color: #64748b;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+
+        .detail-value {
+
+            color: #172033;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            text-align: right;
+        }
+
+
+        .pass-text {
+
+            color: #15803d;
+        }
+
+
+        .fail-text {
+
+            color: #dc2626;
+        }
+
+
+        /* =========================================
+           ACTIONS
+        ========================================== */
+
+        .actions {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 11px;
+
+            margin-top: 26px;
+        }
+
+
+        .btn {
+
+            min-width: 155px;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 13px 20px;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            border: 1px solid transparent;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            cursor: pointer;
+
+            transition: .2s ease;
+        }
+
+
+        .btn-primary {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315bea,
+                    #6845ed
+                );
+
+            color: white;
+
+            box-shadow:
+                0 7px 16px rgba(49,91,234,.17);
+        }
+
+
+        .btn-primary:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 23px rgba(49,91,234,.25);
+        }
+
+
+        .btn-secondary {
+
+            background: #f1f4f8;
+
+            color: #475569;
+
+            border-color: #e3e8ef;
+        }
+
+
+        .btn-secondary:hover {
+
+            background: #e5eaf1;
+
+            transform: translateY(-3px);
+        }
+
+
+        .btn-review {
+
+            background: #eef3ff;
+
+            color: #315bea;
+
+            border-color: #dce5ff;
+        }
+
+
+        .btn-review:hover {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315bea,
+                    #6845ed
+                );
+
+            color: white;
+
+            border-color: transparent;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 18px rgba(49,91,234,.18);
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media(max-width: 800px) {
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .details-body {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .header {
+
+                height: 65px;
+
+                padding: 0 14px;
+            }
+
+
+            .brand {
+
+                font-size: 15px;
+            }
+
+
+            .brand-icon {
+
+                width: 34px;
+
+                height: 34px;
+
+                border-radius: 9px;
+            }
+
+
+            .header-link {
+
+                padding: 8px 10px;
+
+                font-size: 9px;
+            }
+
+
+            .page {
+
+                padding: 25px 12px 40px;
+            }
+
+
+            .result-card {
+
+                padding: 35px 17px;
+            }
+
+
+            .result-icon {
+
+                width: 72px;
+
+                height: 72px;
+
+                font-size: 29px;
+            }
+
+
+            .result-title {
+
+                font-size: 23px;
+            }
+
+
+            .exam-name {
+
+                font-size: 10px;
+            }
+
+
+            .score {
+
+                font-size: 45px;
+            }
+
+
+            .percentage {
+
+                font-size: 18px;
+            }
+
+
+            .stats {
+
+                gap: 9px;
+            }
+
+
+            .stat-card {
+
+                padding: 17px 7px;
+            }
+
+
+            .stat-value {
+
+                font-size: 18px;
+            }
+
+
+            .stat-label {
+
+                font-size: 8px;
+            }
+
+
+            .details-header {
+
+                padding: 19px;
+            }
+
+
+            .details-body {
+
+                padding: 17px 19px;
+            }
+
+
+            .detail {
+
+                padding: 13px 0;
+            }
+
+
+            .actions {
+
+                flex-direction: column;
+            }
+
+
+            .btn {
+
+                width: 100%;
+            }
+
+        }
+
+
+        @media(max-width: 380px) {
+
+            .stats {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="header">
+
+
+    <div class="brand">
+
+
+        <div class="brand-icon">
+
+            <i class="bi bi-mortarboard-fill"></i>
+
+        </div>
+
+
+        <div class="brand-text">
+
+            Exam <span>Hub</span>
+
+        </div>
+
+
+    </div>
+
+
+    <a
+        href="/student/results"
+        class="header-link">
+
+        <i class="bi bi-arrow-left"></i>
+
+        My Results
+
+    </a>
+
+
+</header>
+
+
+
+<!-- =========================================
+     PAGE
+========================================= -->
+
+<main class="page">
+
+
+    <!-- =====================================
+         RESULT SUMMARY
+    ====================================== -->
+
+    <section class="result-card">
+
+
+        <!-- PASSED -->
+
+        <div
+            class="result-icon"
+            th:if="${result.passed}">
+
+            <i class="bi bi-trophy-fill"></i>
+
+        </div>
+
+
+        <!-- FAILED -->
+
+        <div
+            class="result-icon failed"
+            th:unless="${result.passed}">
+
+            <i class="bi bi-x-circle-fill"></i>
+
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h1
+            class="result-title"
+            th:if="${result.passed}">
+
+            🎉 Congratulations!
+
+        </h1>
+
+
+        <h1
+            class="result-title"
+            th:unless="${result.passed}">
+
+            Exam Completed
+
+        </h1>
+
+
+        <!-- EXAM NAME -->
+
+        <div
+            class="exam-name"
+            th:text="${result.exam.title}">
+
+            Java Fundamentals
+
+        </div>
+
+
+        <!-- SCORE -->
+
+        <div class="score-container">
+
+
+            <div
+                class="score"
+                th:text="${result.score + ' / ' + result.totalMarks}">
+
+                42 / 50
+
+            </div>
+
+
+            <div class="score-label">
+
+                YOUR TOTAL SCORE
+
+            </div>
+
+
+            <div
+                class="percentage"
+                th:text="${#numbers.formatDecimal(
+                    result.percentage,
+                    1,
+                    1
+                ) + '%'}">
+
+                84.0%
+
+            </div>
+
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div
+            class="status"
+            th:if="${result.passed}">
+
+            <i class="bi bi-check-circle-fill"></i>
+
+            PASSED
+
+        </div>
+
+
+        <div
+            class="status failed"
+            th:unless="${result.passed}">
+
+            <i class="bi bi-x-circle-fill"></i>
+
+            FAILED
+
+        </div>
+
+
+        <!-- COMPLETION DATE -->
+
+        <div
+            class="completed"
+            th:if="${result.completedAt != null}"
+            th:text="${'Completed on ' +
+                #temporals.format(
+                    result.completedAt,
+                    'dd MMM yyyy, hh:mm a'
+                )}">
+
+            Completed on 29 Aug 2026, 02:30 PM
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         STATISTICS
+    ====================================== -->
+
+    <section class="stats">
+
+
+        <!-- CORRECT -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                <i class="bi bi-check-lg"></i>
+
+            </div>
+
+
+            <div
+                class="stat-value"
+                th:text="${result.correctAnswers}">
+
+                42
+
+            </div>
+
+
+            <div class="stat-label">
+
+                Correct Answers
+
+            </div>
+
+        </div>
+
+
+
+        <!-- WRONG -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                <i class="bi bi-x-lg"></i>
+
+            </div>
+
+
+            <div
+                class="stat-value"
+                th:text="${result.wrongAnswers}">
+
+                6
+
+            </div>
+
+
+            <div class="stat-label">
+
+                Wrong Answers
+
+            </div>
+
+        </div>
+
+
+
+        <!-- UNANSWERED -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                <i class="bi bi-dash-circle"></i>
+
+            </div>
+
+
+            <div
+                class="stat-value"
+                th:text="${result.unanswered}">
+
+                2
+
+            </div>
+
+
+            <div class="stat-label">
+
+                Unanswered
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PASSING MARKS -->
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+
+                <i class="bi bi-award"></i>
+
+            </div>
+
+
+            <div
+                class="stat-value"
+                th:text="${result.exam.passingMarks}">
+
+                25
+
+            </div>
+
+
+            <div class="stat-label">
+
+                Passing Marks
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         EXAM DETAILS
+    ====================================== -->
+
+    <section class="details">
+
+
+        <div class="details-header">
+
+            <h2>
+
+                📋 Exam Details
+
+            </h2>
+
+        </div>
+
+
+        <div class="details-body">
+
+
+            <div class="detail">
+
+                <span class="detail-label">
+
+                    Examination
+
+                </span>
+
+
+                <span
+                    class="detail-value"
+                    th:text="${result.exam.title}">
+
+                    Java Fundamentals
+
+                </span>
+
+            </div>
+
+
+
+            <div class="detail">
+
+                <span class="detail-label">
+
+                    Total Marks
+
+                </span>
+
+
+                <span
+                    class="detail-value"
+                    th:text="${result.totalMarks}">
+
+                    50
+
+                </span>
+
+            </div>
+
+
+
+            <div class="detail">
+
+                <span class="detail-label">
+
+                    Your Score
+
+                </span>
+
+
+                <span
+                    class="detail-value"
+                    th:text="${result.score}">
+
+                    42
+
+                </span>
+
+            </div>
+
+
+
+            <div class="detail">
+
+                <span class="detail-label">
+
+                    Passing Marks
+
+                </span>
+
+
+                <span
+                    class="detail-value"
+                    th:text="${result.exam.passingMarks}">
+
+                    25
+
+                </span>
+
+            </div>
+
+
+
+            <div class="detail">
+
+                <span class="detail-label">
+
+                    Percentage
+
+                </span>
+
+
+                <span
+                    class="detail-value"
+                    th:text="${#numbers.formatDecimal(
+                        result.percentage,
+                        1,
+                        1
+                    ) + '%'}">
+
+                    84.0%
+
+                </span>
+
+            </div>
+
+
+
+            <div class="detail">
+
+                <span class="detail-label">
+
+                    Result Status
+
+                </span>
+
+
+                <span
+                    class="detail-value pass-text"
+                    th:if="${result.passed}">
+
+                    Passed
+
+                </span>
+
+
+                <span
+                    class="detail-value fail-text"
+                    th:unless="${result.passed}">
+
+                    Failed
+
+                </span>
+
+            </div>
+
+
+
+            <div class="detail">
+
+                <span class="detail-label">
+
+                    Correct Answers
+
+                </span>
+
+
+                <span
+                    class="detail-value"
+                    th:text="${result.correctAnswers}">
+
+                    42
+
+                </span>
+
+            </div>
+
+
+
+            <div class="detail">
+
+                <span class="detail-label">
+
+                    Wrong Answers
+
+                </span>
+
+
+                <span
+                    class="detail-value"
+                    th:text="${result.wrongAnswers}">
+
+                    6
+
+                </span>
+
+            </div>
+
+
+
+            <div class="detail">
+
+                <span class="detail-label">
+
+                    Unanswered
+
+                </span>
+
+
+                <span
+                    class="detail-value"
+                    th:text="${result.unanswered}">
+
+                    2
+
+                </span>
+
+            </div>
+
+
+
+            <div
+                class="detail"
+                th:if="${result.completedAt != null}">
+
+                <span class="detail-label">
+
+                    Completed At
+
+                </span>
+
+
+                <span
+                    class="detail-value"
+                    th:text="${#temporals.format(
+                        result.completedAt,
+                        'dd MMM yyyy, hh:mm a'
+                    )}">
+
+                    29 Aug 2026, 02:30 PM
+
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         ACTION BUTTONS
+    ====================================== -->
+
+    <div class="actions">
+
+
+        <a
+            href="/student/results"
+            class="btn btn-secondary">
+
+            <i class="bi bi-list-check"></i>
+
+            My Results
+
+        </a>
+
+
+        <a
+            th:href="@{'/student/result/' + ${result.id} + '/answers'}"
+            class="btn btn-review">
+
+            <i class="bi bi-card-checklist"></i>
+
+            Review Answers
+
+        </a>
+
+
+        <a
+            href="/student/dashboard"
+            class="btn btn-primary">
+
+            <i class="bi bi-house-fill"></i>
+
+            Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

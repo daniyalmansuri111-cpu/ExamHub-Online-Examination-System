@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | ExamHub</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f4f7ff 0%,
+                    #f8f6ff 50%,
+                    #eef4ff 100%
+                );
+
+            color: #172033;
+        }
+
+
+        /* =========================================
+           MAIN LAYOUT
+        ========================================== */
+
+        .auth-page {
+
+            min-height: 100vh;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+        }
+
+
+        /* =========================================
+           LEFT BRAND SECTION
+        ========================================== */
+
+        .auth-brand {
+
+            position: relative;
+
+            overflow: hidden;
+
+            min-height: 100vh;
+
+            padding: 42px 55px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #173fcb 0%,
+                    #315bea 45%,
+                    #6845ed 100%
+                );
+        }
+
+
+        .auth-brand::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 390px;
+            height: 390px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.07);
+
+            top: -170px;
+            right: -130px;
+        }
+
+
+        .auth-brand::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 330px;
+            height: 330px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.06);
+
+            bottom: -150px;
+            left: -120px;
+        }
+
+
+        /* =========================================
+           BRAND
+        ========================================== */
+
+        .brand-logo {
+
+            position: relative;
+
+            z-index: 2;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            width: fit-content;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 24px;
+
+            font-weight: 950;
+
+            letter-spacing: -.7px;
+        }
+
+
+        .brand-logo span:last-child {
+
+            color: #dce5ff;
+        }
+
+
+        .brand-icon {
+
+            width: 43px;
+            height: 43px;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 13px;
+
+            background: rgba(255,255,255,.15);
+
+            border: 1px solid rgba(255,255,255,.18);
+
+            font-size: 19px;
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,.12);
+        }
+
+
+        /* =========================================
+           BRAND CONTENT
+        ========================================== */
+
+        .brand-content {
+
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 530px;
+
+            margin: auto 0;
+        }
+
+
+        .brand-label {
+
+            display: inline-block;
+
+            padding: 7px 11px;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,.12);
+
+            border: 1px solid rgba(255,255,255,.14);
+
+            font-size: 9px;
+
+            font-weight: 900;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .brand-content h1 {
+
+            margin: 0;
+
+            font-size: clamp(
+                38px,
+                4vw,
+                58px
+            );
+
+            line-height: 1.05;
+
+            font-weight: 950;
+
+            letter-spacing: -1.5px;
+        }
+
+
+        .brand-content h1 span {
+
+            display: block;
+
+            color: #d9e2ff;
+        }
+
+
+        .brand-content p {
+
+            max-width: 500px;
+
+            margin: 22px 0 0;
+
+            color: rgba(255,255,255,.78);
+
+            font-size: 14px;
+
+            line-height: 1.75;
+
+            font-weight: 550;
+        }
+
+
+        /* =========================================
+           FEATURES
+        ========================================== */
+
+        .brand-features {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 13px;
+
+            margin-top: 30px;
+        }
+
+
+        .brand-features div {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: rgba(255,255,255,.9);
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .brand-features i {
+
+            color: #bdeecb;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================== */
+
+        .brand-footer {
+
+            position: relative;
+
+            z-index: 2;
+
+            color: rgba(255,255,255,.55);
+
+            font-size: 9px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           RIGHT FORM SECTION
+        ========================================== */
+
+        .auth-form-section {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 35px;
+        }
+
+
+        .auth-form-container {
+
+            width: 100%;
+
+            max-width: 430px;
+
+            animation: formAppear .5s ease;
+        }
+
+
+        @keyframes formAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(14px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* =========================================
+           MOBILE LOGO
+        ========================================== */
+
+        .mobile-logo {
+
+            display: none;
+
+            margin-bottom: 35px;
+        }
+
+
+        .mobile-logo .brand-logo {
+
+            color: #172033;
+        }
+
+
+        .mobile-logo .brand-logo span:last-child {
+
+            color: #315bea;
+        }
+
+
+        .mobile-logo .brand-icon {
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315bea,
+                    #6845ed
+                );
+
+            border: none;
+        }
+
+
+        /* =========================================
+           FORM HEADER
+        ========================================== */
+
+        .form-header {
+
+            margin-bottom: 27px;
+        }
+
+
+        .form-label {
+
+            display: inline-block;
+
+            color: #315bea;
+
+            font-size: 9px;
+
+            font-weight: 950;
+
+            letter-spacing: 1.1px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .form-header h2 {
+
+            margin: 0;
+
+            font-size: 30px;
+
+            font-weight: 950;
+
+            letter-spacing: -.7px;
+        }
+
+
+        .form-header p {
+
+            margin: 9px 0 0;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================
+           ALERTS
+        ========================================== */
+
+        .alert {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 9px;
+
+            padding: 12px 13px;
+
+            border-radius: 10px;
+
+            margin-bottom: 13px;
+
+            font-size: 10px;
+
+            line-height: 1.5;
+
+            font-weight: 650;
+
+            border: 1px solid transparent;
+        }
+
+
+        .alert i {
+
+            font-size: 13px;
+
+            margin-top: 1px;
+        }
+
+
+        .alert-success {
+
+            color: #15803d;
+
+            background: #eaf8ef;
+
+            border-color: #ccefd8;
+        }
+
+
+        .alert-info {
+
+            color: #1d4ed8;
+
+            background: #eef4ff;
+
+            border-color: #d8e4ff;
+        }
+
+
+        .alert-danger {
+
+            color: #dc2626;
+
+            background: #fff0f0;
+
+            border-color: #ffd5d5;
+        }
+
+
+        /* =========================================
+           FORM
+        ========================================== */
+
+        .auth-form {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+
+        .form-group label {
+
+            color: #334155;
+
+            font-size: 10px;
+
+            font-weight: 900;
+        }
+
+
+        /* =========================================
+           PASSWORD LABEL
+        ========================================== */
+
+        .password-label {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .password-label a {
+
+            color: #315bea;
+
+            text-decoration: none;
+
+            font-size: 9px;
+
+            font-weight: 800;
+        }
+
+
+        .password-label a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           INPUT
+        ========================================== */
+
+        .input-wrapper {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+        }
+
+
+        .input-wrapper > i {
+
+            position: absolute;
+
+            left: 14px;
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            pointer-events: none;
+
+            transition: .2s ease;
+        }
+
+
+        .input-wrapper input {
+
+            width: 100%;
+
+            height: 49px;
+
+            padding:
+                0 44px 0 42px;
+
+            border: 1px solid #dce2eb;
+
+            border-radius: 11px;
+
+            outline: none;
+
+            background: rgba(255,255,255,.92);
+
+            color: #172033;
+
+            font-size: 11px;
+
+            font-weight: 650;
+
+            transition:
+                border-color .2s ease,
+                box-shadow .2s ease,
+                background .2s ease;
+        }
+
+
+        .input-wrapper input::placeholder {
+
+            color: #a0aaba;
+        }
+
+
+        .input-wrapper input:focus {
+
+            border-color: #315bea;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 4px rgba(49,91,234,.08);
+        }
+
+
+        .input-wrapper:focus-within > i {
+
+            color: #315bea;
+        }
+
+
+        /* =========================================
+           PASSWORD TOGGLE
+        ========================================== */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 7px;
+
+            width: 36px;
+
+            height: 36px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            display: grid;
+
+            place-items: center;
+
+            background: transparent;
+
+            color: #94a3b8;
+
+            cursor: pointer;
+
+            transition: .2s ease;
+        }
+
+
+        .password-toggle:hover {
+
+            color: #315bea;
+
+            background: #eef3ff;
+        }
+
+
+        /* =========================================
+           REMEMBER
+        ========================================== */
+
+        .remember-row {
+
+            margin-top: -4px;
+        }
+
+
+        .remember-row label {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            cursor: pointer;
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            font-weight: 650;
+        }
+
+
+        .remember-row input {
+
+            width: 15px;
+
+            height: 15px;
+
+            accent-color: #315bea;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================
+           SUBMIT
+        ========================================== */
+
+        .submit-btn {
+
+            width: 100%;
+
+            height: 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 9px;
+
+            border: none;
+
+            border-radius: 11px;
+
+            color: white;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315bea,
+                    #6845ed
+                );
+
+            font-size: 11px;
+
+            font-weight: 950;
+
+            box-shadow:
+                0 8px 20px rgba(49,91,234,.18);
+
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease;
+        }
+
+
+        .submit-btn:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 12px 25px rgba(49,91,234,.26);
+        }
+
+
+        .submit-btn:active {
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* =========================================
+           REGISTER
+        ========================================== */
+
+        .login-link {
+
+            text-align: center;
+
+            margin-top: 24px;
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            font-weight: 650;
+        }
+
+
+        .login-link a {
+
+            color: #315bea;
+
+            text-decoration: none;
+
+            font-weight: 900;
+        }
+
+
+        .login-link a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =========================================
+           SECURITY
+        ========================================== */
+
+        .secure-note {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #e8ecf2;
+
+            color: #94a3b8;
+
+            font-size: 8px;
+
+            font-weight: 650;
+
+            text-align: center;
+        }
+
+
+        .secure-note i {
+
+            color: #315bea;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media(max-width: 900px) {
+
+            .auth-page {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .auth-brand {
+
+                display: none;
+            }
+
+
+            .auth-form-section {
+
+                min-height: 100vh;
+
+                padding: 30px 20px;
+            }
+
+
+            .mobile-logo {
+
+                display: block;
+            }
+
+        }
+
+
+        @media(max-width: 500px) {
+
+            .auth-form-section {
+
+                padding: 25px 16px;
+            }
+
+
+            .auth-form-container {
+
+                max-width: 100%;
+            }
+
+
+            .mobile-logo {
+
+                margin-bottom: 28px;
+            }
+
+
+            .form-header h2 {
+
+                font-size: 26px;
+            }
+
+
+            .form-header p {
+
+                font-size: 10px;
+            }
+
+
+            .input-wrapper input {
+
+                height: 48px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="auth-page">
+
+
+    <!-- =====================================
+         LEFT BRAND
+    ====================================== -->
+
+    <section class="auth-brand">
+
+
+        <a
+            href="/"
+            class="brand-logo">
+
+            <span class="brand-icon">
+
+                <i class="bi bi-mortarboard-fill"></i>
+
+            </span>
+
+            Exam<span>Hub</span>
+
+        </a>
+
+
+        <div class="brand-content">
+
+
+            <span class="brand-label">
+
+                WELCOME BACK
+
+            </span>
+
+
+            <h1>
+
+                Your knowledge.
+
+                <span>Your journey.</span>
+
+            </h1>
+
+
+            <p>
+
+                Continue your learning journey, take exams,
+                track your performance and discover where
+                you can improve.
+
+            </p>
+
+
+            <div class="brand-features">
+
+
+                <div>
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Personalized dashboard
+
+                </div>
+
+
+                <div>
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Detailed exam analytics
+
+                </div>
+
+
+                <div>
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Instant performance insights
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="brand-footer">
+
+            © 2026 ExamHub
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =====================================
+         RIGHT FORM
+    ====================================== -->
+
+    <section class="auth-form-section">
+
+
+        <div class="auth-form-container">
+
+
+            <!-- MOBILE LOGO -->
+
+            <div class="mobile-logo">
+
+
+                <a
+                    href="/"
+                    class="brand-logo">
+
+                    <span class="brand-icon">
+
+                        <i class="bi bi-mortarboard-fill"></i>
+
+                    </span>
+
+                    Exam<span>Hub</span>
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- HEADER -->
+
+            <div class="form-header">
+
+
+                <span class="form-label">
+
+                    SIGN IN
+
+                </span>
+
+
+                <h2>
+
+                    Welcome back 👋
+
+                </h2>
+
+
+                <p>
+
+                    Sign in to continue to your ExamHub account.
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- SUCCESS -->
+
+            <div
+                th:if="${param.registered}"
+                class="alert alert-success">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                <span>
+
+                    Account created successfully.
+                    You can now sign in.
+
+                </span>
+
+            </div>
+
+
+
+            <!-- LOGOUT -->
+
+            <div
+                th:if="${param.logout}"
+                class="alert alert-info">
+
+                <i class="bi bi-info-circle-fill"></i>
+
+                <span>
+
+                    You have been logged out.
+
+                </span>
+
+            </div>
+
+
+
+            <!-- ERROR -->
+
+            <div
+                th:if="${param.error}"
+                class="alert alert-danger">
+
+                <i class="bi bi-exclamation-circle-fill"></i>
+
+                <span>
+
+                    Invalid email or password.
+
+                </span>
+
+            </div>
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form
+                action="/login"
+                method="post"
+                class="auth-form">
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+
+                    <label for="username">
+
+                        Email Address
+
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+
+                        <i class="bi bi-envelope"></i>
+
+
+                        <input
+                            type="email"
+                            id="username"
+                            name="username"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+
+                    <div class="password-label">
+
+
+                        <label for="password">
+
+                            Password
+
+                        </label>
+
+
+                        <a href="#">
+
+                            Forgot password?
+
+                        </a>
+
+
+                    </div>
+
+
+                    <div class="input-wrapper">
+
+
+                        <i class="bi bi-lock"></i>
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword()"
+                            aria-label="Show password">
+
+                            <i
+                                class="bi bi-eye"
+                                id="passwordIcon">
+                            </i>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- REMEMBER -->
+
+                <div class="remember-row">
+
+
+                    <label>
+
+
+                        <input
+                            type="checkbox"
+                            name="remember-me">
+
+
+                        <span>
+
+                            Remember me
+
+                        </span>
+
+
+                    </label>
+
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="submit-btn">
+
+                    Sign In
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- REGISTER -->
+
+            <div class="login-link">
+
+
+                Don't have an account?
+
+
+                <a href="/register">
+
+                    Create one
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- SECURITY -->
+
+            <div class="secure-note">
+
+
+                <i class="bi bi-shield-lock-fill"></i>
+
+
+                Your account is protected with secure authentication.
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+
+
+<script>
+
+    function togglePassword() {
+
+        const password =
+            document.getElementById("password");
+
+        const icon =
+            document.getElementById("passwordIcon");
+
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            icon.classList.remove(
+                "bi-eye"
+            );
+
+            icon.classList.add(
+                "bi-eye-slash"
+            );
+
+        } else {
+
+            password.type = "password";
+
+            icon.classList.remove(
+                "bi-eye-slash"
+            );
+
+            icon.classList.add(
+                "bi-eye"
+            );
+
+        }
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

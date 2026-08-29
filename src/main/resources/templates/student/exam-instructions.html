@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${exam.title} + ' | ExamHub'">
+        Exam Instructions | ExamHub
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            color: #172033;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f7f8ff 0%,
+                    #f4f7ff 48%,
+                    #f8f4ff 100%
+                );
+
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================================
+           PAGE
+        ========================================== */
+
+        .exam-page {
+            min-height: 100vh;
+            padding: 35px 20px 60px;
+        }
+
+        .exam-container {
+            max-width: 980px;
+            margin: auto;
+        }
+
+
+        /* =========================================
+           TOP BAR
+        ========================================== */
+
+        .top-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 22px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 10px 14px;
+
+            border-radius: 10px;
+
+            background: rgba(255,255,255,.8);
+
+            border: 1px solid #e4e8f0;
+
+            color: #64748b;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            transition: .22s ease;
+        }
+
+        .back-link:hover {
+            color: #315bea;
+
+            background: white;
+
+            transform: translateX(-3px);
+
+            box-shadow:
+                0 6px 18px rgba(49,91,234,.07);
+        }
+
+        .brand-mini {
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            color: #172033;
+
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .brand-mini-icon {
+            width: 32px;
+            height: 32px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315bea,
+                    #6845f5
+                );
+
+            box-shadow:
+                0 5px 14px rgba(49,91,234,.18);
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================== */
+
+        .exam-hero {
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 36px;
+
+            border-radius: 24px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315bea 0%,
+                    #4e52e8 48%,
+                    #7045e8 100%
+                );
+
+            box-shadow:
+                0 18px 45px rgba(61,73,205,.20);
+
+            margin-bottom: 20px;
+        }
+
+        .exam-hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 230px;
+            height: 230px;
+
+            right: -75px;
+            top: -95px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.09);
+        }
+
+        .exam-hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 160px;
+            height: 160px;
+
+            left: 42%;
+            bottom: -105px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.06);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+
+        /* =========================================
+           BADGE
+        ========================================== */
+
+        .exam-badge {
+            display: inline-flex;
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,.14);
+
+            border: 1px solid rgba(255,255,255,.15);
+
+            font-size: 9px;
+            font-weight: 900;
+
+            letter-spacing: .8px;
+
+            margin-bottom: 16px;
+        }
+
+
+        /* =========================================
+           HERO TEXT
+        ========================================== */
+
+        .exam-hero h1 {
+            margin: 0 0 10px;
+
+            font-size: 32px;
+
+            line-height: 1.2;
+
+            font-weight: 900;
+
+            letter-spacing: -1px;
+        }
+
+        .hero-description {
+            max-width: 690px;
+
+            color: rgba(255,255,255,.84);
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            font-weight: 500;
+        }
+
+
+        /* =========================================
+           STATS
+        ========================================== */
+
+        .exam-stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 12px;
+
+            margin-top: 27px;
+        }
+
+        .exam-stat {
+            padding: 15px;
+
+            border-radius: 13px;
+
+            background: rgba(255,255,255,.12);
+
+            border: 1px solid rgba(255,255,255,.11);
+
+            backdrop-filter: blur(8px);
+
+            transition: .22s ease;
+        }
+
+        .exam-stat:hover {
+            background: rgba(255,255,255,.17);
+
+            transform: translateY(-3px);
+        }
+
+        .exam-stat-label {
+            display: flex;
+            align-items: center;
+
+            gap: 6px;
+
+            margin-bottom: 6px;
+
+            color: rgba(255,255,255,.68);
+
+            font-size: 8px;
+
+            font-weight: 900;
+
+            letter-spacing: .7px;
+        }
+
+        .exam-stat-label i {
+            font-size: 11px;
+        }
+
+        .exam-stat strong {
+            display: block;
+
+            font-size: 14px;
+
+            font-weight: 900;
+        }
+
+
+        /* =========================================
+           MAIN CARDS
+        ========================================== */
+
+        .instruction-card {
+            background: rgba(255,255,255,.96);
+
+            border: 1px solid #e3e8f0;
+
+            border-radius: 19px;
+
+            padding: 25px;
+
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 6px 22px rgba(30,41,59,.025);
+        }
+
+
+        /* =========================================
+           SECTION HEADER
+        ========================================== */
+
+        .section-header {
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            margin-bottom: 20px;
+        }
+
+        .section-icon {
+            width: 39px;
+            height: 39px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 11px;
+
+            color: #315bea;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef3ff,
+                    #f2edff
+                );
+
+            font-size: 17px;
+        }
+
+        .section-header h2 {
+            font-size: 16px;
+
+            font-weight: 900;
+
+            letter-spacing: -.3px;
+        }
+
+        .section-header p {
+            color: #8792a4;
+
+            font-size: 9px;
+
+            margin-top: 3px;
+        }
+
+
+        /* =========================================
+           INSTRUCTIONS
+        ========================================== */
+
+        .instruction-list {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+        .instruction {
+            display: flex;
+            align-items: flex-start;
+
+            gap: 12px;
+
+            padding: 13px 14px;
+
+            border-radius: 12px;
+
+            background: #fafbfe;
+
+            border: 1px solid #edf0f5;
+
+            color: #526075;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            font-weight: 600;
+
+            transition: .2s ease;
+        }
+
+        .instruction:hover {
+            background: #f7f9ff;
+
+            border-color: #dfe6fa;
+
+            transform: translateX(3px);
+        }
+
+        .instruction i {
+            flex-shrink: 0;
+
+            color: #315bea;
+
+            font-size: 14px;
+
+            margin-top: 1px;
+        }
+
+
+        /* =========================================
+           IMPORTANT NOTICE
+        ========================================== */
+
+        .notice {
+            display: flex;
+            align-items: flex-start;
+
+            gap: 12px;
+
+            margin-top: 17px;
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fffaf0,
+                    #fff7e8
+                );
+
+            border: 1px solid #f5e6c4;
+        }
+
+        .notice-icon {
+            width: 32px;
+            height: 32px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background: #fff1cf;
+
+            color: #c27a00;
+
+            font-size: 14px;
+        }
+
+        .notice strong {
+            display: block;
+
+            color: #76551b;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            margin-bottom: 3px;
+        }
+
+        .notice p {
+            color: #8a6a31;
+
+            font-size: 9px;
+
+            line-height: 1.55;
+        }
+
+
+        /* =========================================
+           ACTION CARD
+        ========================================== */
+
+        .action-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #fbfcff
+                );
+
+            border: 1px solid #e2e7f0;
+
+            border-radius: 19px;
+
+            padding: 22px 25px;
+
+            box-shadow:
+                0 7px 25px rgba(30,41,59,.035);
+        }
+
+        .ready {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+        }
+
+        .ready-icon {
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eaf8ef,
+                    #edfdf3
+                );
+
+            color: #16a34a;
+
+            font-size: 18px;
+        }
+
+        .ready-text strong {
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            margin-bottom: 4px;
+        }
+
+        .passing {
+            color: #718096;
+
+            font-size: 9px;
+
+            font-weight: 600;
+        }
+
+        .passing span {
+            color: #315bea;
+
+            font-weight: 900;
+        }
+
+
+        /* =========================================
+           START BUTTON
+        ========================================== */
+
+        .start-exam-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 13px 20px;
+
+            min-width: 175px;
+
+            border-radius: 11px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #315bea,
+                    #6046e8
+                );
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            box-shadow:
+                0 8px 18px rgba(49,91,234,.20);
+
+            transition: .25s ease;
+        }
+
+        .start-exam-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 25px rgba(49,91,234,.28);
+        }
+
+        .start-exam-btn i {
+            transition: .2s ease;
+        }
+
+        .start-exam-btn:hover i {
+            transform: translateX(4px);
+        }
+
+
+        /* =========================================
+           EXAM IDENTITY
+        ========================================== */
+
+        .exam-footer {
+            text-align: center;
+
+            margin-top: 19px;
+
+            color: #9aa5b5;
+
+            font-size: 8px;
+
+            font-weight: 700;
+
+            letter-spacing: .3px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media(max-width: 700px) {
+
+            .exam-page {
+                padding: 22px 14px 40px;
+            }
+
+            .top-navigation {
+                margin-bottom: 16px;
+            }
+
+            .brand-mini {
+                display: none;
+            }
+
+            .exam-hero {
+                padding: 26px 21px;
+                border-radius: 20px;
+            }
+
+            .exam-hero h1 {
+                font-size: 25px;
+            }
+
+            .hero-description {
+                font-size: 11px;
+            }
+
+            .exam-stats {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .exam-stat {
+                padding: 12px;
+            }
+
+            .instruction-card {
+                padding: 19px;
+            }
+
+            .action-card {
+                flex-direction: column;
+
+                align-items: stretch;
+
+                padding: 19px;
+            }
+
+            .start-exam-btn {
+                width: 100%;
+            }
+
+        }
+
+
+        @media(max-width: 430px) {
+
+            .exam-page {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .exam-hero h1 {
+                font-size: 22px;
+            }
+
+            .section-header h2 {
+                font-size: 14px;
+            }
+
+            .instruction {
+                font-size: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="exam-page">
+
+
+    <div class="exam-container">
+
+
+        <!-- =========================================
+             TOP NAVIGATION
+        ========================================== -->
+
+        <div class="top-navigation">
+
+
+            <a
+                href="/student/dashboard"
+                class="back-link">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back to Dashboard
+
+            </a>
+
+
+            <div class="brand-mini">
+
+                <div class="brand-mini-icon">
+
+                    <i class="bi bi-mortarboard-fill"></i>
+
+                </div>
+
+                Exam<span style="color:#315bea;">Hub</span>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =========================================
+             HERO
+        ========================================== -->
+
+        <section class="exam-hero">
+
+
+            <div class="hero-content">
+
+
+                <div class="exam-badge">
+
+                    <i class="bi bi-journal-check"></i>
+
+                    ONLINE EXAMINATION
+
+                </div>
+
+
+                <h1
+                    th:text="${exam.title}">
+
+                    Java Fundamentals
+
+                </h1>
+
+
+                <p
+                    class="hero-description"
+                    th:text="${exam.description}">
+
+                    Test your knowledge and demonstrate
+                    your understanding of the subject.
+
+                </p>
+
+
+                <!-- STATS -->
+
+                <div class="exam-stats">
+
+
+                    <div class="exam-stat">
+
+                        <div class="exam-stat-label">
+
+                            <i class="bi bi-clock"></i>
+
+                            DURATION
+
+                        </div>
+
+                        <strong
+                            th:text="${exam.durationMinutes + ' Minutes'}">
+
+                            30 Minutes
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="exam-stat">
+
+                        <div class="exam-stat-label">
+
+                            <i class="bi bi-award"></i>
+
+                            TOTAL MARKS
+
+                        </div>
+
+                        <strong
+                            th:text="${exam.totalMarks}">
+
+                            20
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="exam-stat">
+
+                        <div class="exam-stat-label">
+
+                            <i class="bi bi-bar-chart"></i>
+
+                            DIFFICULTY
+
+                        </div>
+
+                        <strong
+                            th:text="${exam.difficulty}">
+
+                            MEDIUM
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             INSTRUCTIONS
+        ========================================== -->
+
+        <section class="instruction-card">
+
+
+            <div class="section-header">
+
+
+                <div class="section-icon">
+
+                    <i class="bi bi-info-circle-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Before You Begin
+                    </h2>
+
+                    <p>
+                        Please read these instructions carefully.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="instruction-list">
+
+
+                <div class="instruction">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <span>
+                        Make sure you have a stable internet
+                        connection before starting the examination.
+                    </span>
+
+                </div>
+
+
+                <div class="instruction">
+
+                    <i class="bi bi-stopwatch-fill"></i>
+
+                    <span>
+                        The examination timer will start immediately
+                        after you begin and cannot be paused.
+                    </span>
+
+                </div>
+
+
+                <div class="instruction">
+
+                    <i class="bi bi-arrow-left-right"></i>
+
+                    <span>
+                        You can navigate between questions during
+                        the examination.
+                    </span>
+
+                </div>
+
+
+                <div class="instruction">
+
+                    <i class="bi bi-send-check-fill"></i>
+
+                    <span>
+                        Make sure to submit your examination before
+                        the timer reaches zero.
+                    </span>
+
+                </div>
+
+
+                <div class="instruction">
+
+                    <i class="bi bi-robot"></i>
+
+                    <span>
+                        Once submitted, your answers will be evaluated
+                        automatically.
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- NOTICE -->
+
+            <div class="notice">
+
+
+                <div class="notice-icon">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Important
+                    </strong>
+
+                    <p>
+                        Once you start the examination, the timer
+                        will begin immediately. Make sure you are
+                        ready before clicking Start Examination.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =========================================
+             START EXAM
+        ========================================== -->
+
+        <section class="action-card">
+
+
+            <div class="ready">
+
+
+                <div class="ready-icon">
+
+                    <i class="bi bi-check2-circle"></i>
+
+                </div>
+
+
+                <div class="ready-text">
+
+                    <strong>
+                        Ready to begin?
+                    </strong>
+
+
+                    <div class="passing">
+
+                        Passing marks:
+
+                        <span
+                            th:text="${exam.passingMarks}">
+
+                            10
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <a
+                th:href="@{'/student/exam/' + ${exam.id} + '/start'}"
+                class="start-exam-btn">
+
+                Start Examination
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+
+        </section>
+
+
+        <div class="exam-footer">
+
+            ExamHub • Online Examination Platform
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

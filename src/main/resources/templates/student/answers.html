@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Review Answers | ExamHub</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff 0%,
+                    #f8f7ff 50%,
+                    #f1f5f9 100%
+                );
+
+            color: #172033;
+
+            min-height: 100vh;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            height: 76px;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            border-bottom: 1px solid #e2e5ef;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 35px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            box-shadow:
+                0 5px 20px rgba(30, 41, 59, 0.05);
+        }
+
+        .logo {
+            font-size: 23px;
+
+            font-weight: 900;
+
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #6366f1;
+        }
+
+        .back-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 10px 15px;
+
+            border: 1px solid #dfe3f0;
+
+            border-radius: 10px;
+
+            color: #4f46e5;
+
+            background: #ffffff;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+
+            transform: translateY(-2px);
+
+            border-color: #a5b4fc;
+
+            box-shadow:
+                0 7px 18px rgba(79, 70, 229, 0.10);
+        }
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+
+            width: 100%;
+
+            max-width: 1050px;
+
+            margin: 0 auto;
+
+            padding: 42px 20px 70px;
+        }
+
+        /* =========================
+           PAGE TITLE
+        ========================= */
+
+        .page-title {
+
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+
+            color: #6366f1;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            letter-spacing: 1.2px;
+
+            margin-bottom: 8px;
+        }
+
+        .page-title h1 {
+
+            margin: 0;
+
+            color: #172033;
+
+            font-size: 34px;
+
+            font-weight: 900;
+
+            letter-spacing: -0.8px;
+        }
+
+        .page-title p {
+
+            margin: 9px 0 0;
+
+            color: #64748b;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        /* =========================
+           SUMMARY
+        ========================= */
+
+        .summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 14px;
+
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+
+            background: rgba(255, 255, 255, 0.97);
+
+            border: 1px solid #e2e5ef;
+
+            border-radius: 17px;
+
+            padding: 22px 15px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 25px rgba(30, 41, 59, 0.05);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .summary-card:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 30px rgba(79, 70, 229, 0.08);
+        }
+
+        .summary-icon {
+
+            width: 40px;
+
+            height: 40px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: 0 auto 10px;
+
+            border-radius: 11px;
+
+            background: #eef2ff;
+
+            font-size: 19px;
+        }
+
+        .summary-number {
+
+            color: #1e293b;
+
+            font-size: 25px;
+
+            font-weight: 900;
+        }
+
+        .summary-label {
+
+            margin-top: 6px;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+        /* =========================
+           QUESTION CARD
+        ========================= */
+
+        .question-card {
+
+            position: relative;
+
+            background: rgba(255, 255, 255, 0.98);
+
+            border: 1px solid #e2e5ef;
+
+            border-left: 5px solid #6366f1;
+
+            border-radius: 18px;
+
+            padding: 26px;
+
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 12px 30px rgba(30, 41, 59, 0.06);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .question-card:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 18px 35px rgba(79, 70, 229, 0.08);
+        }
+
+        /* =========================
+           QUESTION HEADER
+        ========================= */
+
+        .question-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 19px;
+        }
+
+        .question-number {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #4f46e5;
+
+            font-size: 13px;
+
+            font-weight: 900;
+        }
+
+        .number-circle {
+
+            width: 34px;
+
+            height: 34px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #f3e8ff
+                );
+
+            color: #4f46e5;
+
+            font-size: 12px;
+
+            font-weight: 900;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 8px 13px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            letter-spacing: 0.3px;
+        }
+
+        .correct-status {
+
+            background: #ecfdf5;
+
+            border: 1px solid #bbf7d0;
+
+            color: #15803d;
+        }
+
+        .wrong-status {
+
+            background: #fff1f2;
+
+            border: 1px solid #fecdd3;
+
+            color: #dc2626;
+        }
+
+        .unanswered-status {
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+            color: #c2410c;
+        }
+
+        /* =========================
+           QUESTION TEXT
+        ========================= */
+
+        .question-text {
+
+            color: #1e293b;
+
+            font-size: 18px;
+
+            font-weight: 900;
+
+            line-height: 1.6;
+
+            margin-bottom: 21px;
+        }
+
+        /* =========================
+           ANSWER BOX
+        ========================= */
+
+        .answer-box {
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 12px;
+
+            padding: 17px;
+
+            margin-bottom: 11px;
+
+            transition:
+                border-color 0.2s ease;
+        }
+
+        .answer-box:hover {
+
+            border-color: #c7d2fe;
+        }
+
+        .correct-answer-box {
+
+            background: #ecfdf5;
+
+            border-color: #bbf7d0;
+        }
+
+        .box-label {
+
+            display: block;
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.7px;
+
+            margin-bottom: 8px;
+        }
+
+        .correct-answer-box .box-label {
+
+            color: #15803d;
+        }
+
+        .answer-text {
+
+            display: block;
+
+            color: #334155;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            line-height: 1.55;
+        }
+
+        .correct-answer-box .answer-text {
+
+            color: #166534;
+
+            font-weight: 900;
+        }
+
+        /* =========================
+           MARKS
+        ========================= */
+
+        .marks-row {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-top: 19px;
+
+            padding-top: 16px;
+
+            border-top: 1px solid #edf0f5;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        .marks-value {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 7px 11px;
+
+            border-radius: 8px;
+
+            background: #eef2ff;
+
+            color: #4f46e5;
+
+            font-size: 12px;
+
+            font-weight: 900;
+        }
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty {
+
+            background: #ffffff;
+
+            border: 1px solid #e2e5ef;
+
+            border-radius: 18px;
+
+            padding: 75px 20px;
+
+            text-align: center;
+
+            box-shadow:
+                0 12px 30px rgba(30, 41, 59, 0.05);
+        }
+
+        .empty-icon {
+
+            width: 65px;
+
+            height: 65px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: 0 auto 16px;
+
+            border-radius: 50%;
+
+            background: #eef2ff;
+
+            font-size: 29px;
+        }
+
+        .empty h2 {
+
+            margin: 0 0 8px;
+
+            color: #1e293b;
+
+            font-size: 20px;
+
+            font-weight: 900;
+        }
+
+        .empty p {
+
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .actions {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 30px;
+        }
+
+        .button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 13px 20px;
+
+            border-radius: 11px;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 900;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .button:hover {
+
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            color: #ffffff;
+
+            box-shadow:
+                0 8px 20px rgba(79, 70, 229, 0.20);
+        }
+
+        .button-primary:hover {
+
+            box-shadow:
+                0 12px 25px rgba(79, 70, 229, 0.30);
+        }
+
+        .button-secondary {
+
+            background: #ffffff;
+
+            border: 1px solid #dfe3f0;
+
+            color: #475569;
+        }
+
+        .button-secondary:hover {
+
+            border-color: #c7d2fe;
+
+            color: #4f46e5;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .header {
+
+                padding: 0 18px;
+            }
+
+            .container {
+
+                padding: 30px 13px 55px;
+            }
+
+            .summary {
+
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .question-card {
+
+                padding: 21px;
+            }
+
+            .question-text {
+
+                font-size: 16px;
+            }
+
+        }
+
+        @media (max-width: 520px) {
+
+            .header {
+
+                height: auto;
+
+                min-height: 70px;
+
+                padding: 14px;
+
+                gap: 10px;
+            }
+
+            .logo {
+
+                font-size: 20px;
+            }
+
+            .back-link {
+
+                font-size: 11px;
+
+                padding: 9px 11px;
+            }
+
+            .page-title h1 {
+
+                font-size: 27px;
+            }
+
+            .page-title p {
+
+                font-size: 12px;
+            }
+
+            .summary {
+
+                grid-template-columns: 1fr 1fr;
+
+                gap: 9px;
+            }
+
+            .summary-card {
+
+                padding: 17px 10px;
+            }
+
+            .summary-number {
+
+                font-size: 22px;
+            }
+
+            .question-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 11px;
+            }
+
+            .question-text {
+
+                font-size: 15px;
+            }
+
+            .answer-text {
+
+                font-size: 13px;
+            }
+
+            .actions {
+
+                flex-direction: column;
+            }
+
+            .button {
+
+                width: 100%;
+
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<header class="header">
+
+
+    <div class="logo">
+
+        Exam <span>Hub</span>
+
+    </div>
+
+
+    <a
+        href="/student/results"
+        class="back-link">
+
+        ← My Results
+
+    </a>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
+<main class="container">
+
+
+    <!-- =================================================
+         PAGE TITLE
+    ================================================== -->
+
+    <div class="page-title">
+
+
+        <div class="eyebrow">
+            EXAMHUB • RESULT REVIEW
+        </div>
+
+
+        <h1>
+            Review Answers 📝
+        </h1>
+
+
+        <p
+            th:text="${result.exam.title}">
+
+            Exam
+
+        </p>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         SUMMARY
+    ================================================== -->
+
+    <div class="summary">
+
+
+        <!-- CORRECT -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                ✓
+            </div>
+
+            <div
+                class="summary-number"
+                th:text="${result.correctAnswers}">
+
+                0
+
+            </div>
+
+            <div class="summary-label">
+                Correct
+            </div>
+
+        </div>
+
+
+
+        <!-- WRONG -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                ✕
+            </div>
+
+            <div
+                class="summary-number"
+                th:text="${result.wrongAnswers}">
+
+                0
+
+            </div>
+
+            <div class="summary-label">
+                Wrong
+            </div>
+
+        </div>
+
+
+
+        <!-- UNANSWERED -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                —
+            </div>
+
+            <div
+                class="summary-number"
+                th:text="${result.unanswered}">
+
+                0
+
+            </div>
+
+            <div class="summary-label">
+                Unanswered
+            </div>
+
+        </div>
+
+
+
+        <!-- SCORE -->
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                🏆
+            </div>
+
+            <div
+                class="summary-number"
+                th:text="${result.score + '/' + result.totalMarks}">
+
+                0/0
+
+            </div>
+
+            <div class="summary-label">
+                Score
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         ALL ANSWERS
+    ================================================== -->
+
+    <div
+        th:if="${answers != null}">
+
+
+        <!--
+            This loop creates one card for
+            every answer in the list.
+        -->
+
+        <div
+            th:each="answer, stat : ${answers}"
+            class="question-card">
+
+
+            <!-- QUESTION HEADER -->
+
+            <div class="question-header">
+
+
+                <div class="question-number">
+
+                    <span class="number-circle"
+                          th:text="${stat.count}">
+
+                        1
+
+                    </span>
+
+                    Question
+                    <span th:text="${stat.count}">
+                        1
+                    </span>
+
+                </div>
+
+
+
+                <!-- CORRECT -->
+
+                <div
+                    th:if="${answer.correct}"
+                    class="status correct-status">
+
+                    ✓ Correct
+
+                </div>
+
+
+
+                <!-- WRONG -->
+
+                <div
+                    th:if="${!answer.correct and answer.selectedOption != null}"
+                    class="status wrong-status">
+
+                    ✕ Wrong
+
+                </div>
+
+
+
+                <!-- UNANSWERED -->
+
+                <div
+                    th:if="${answer.selectedOption == null}"
+                    class="status unanswered-status">
+
+                    — Unanswered
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- QUESTION -->
+
+            <div
+                class="question-text"
+                th:text="${answer.question.questionText}">
+
+                Question text
+
+            </div>
+
+
+
+            <!-- =================================================
+                 YOUR ANSWER
+            ================================================== -->
+
+            <div
+                class="answer-box"
+                th:if="${answer.selectedOption != null}">
+
+                <span class="box-label">
+                    Your Answer
+                </span>
+
+                <span
+                    class="answer-text"
+                    th:text="${answer.selectedOption.optionText}">
+
+                    Your answer
+
+                </span>
+
+            </div>
+
+
+
+            <!-- UNANSWERED -->
+
+            <div
+                class="answer-box"
+                th:if="${answer.selectedOption == null}">
+
+                <span class="box-label">
+                    Your Answer
+                </span>
+
+                <span class="answer-text">
+                    Not answered
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CORRECT ANSWER
+            ================================================== -->
+
+            <div class="answer-box correct-answer-box">
+
+
+                <span class="box-label">
+                    ✓ Correct Answer
+                </span>
+
+
+                <div
+                    th:each="option : ${answer.question.options}"
+                    th:if="${option.correct}">
+
+                    <span
+                        class="answer-text"
+                        th:text="${option.optionText}">
+
+                        Correct answer
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 MARKS
+            ================================================== -->
+
+            <div class="marks-row">
+
+
+                <span>
+                    Marks Awarded
+                </span>
+
+
+                <span
+                    class="marks-value"
+                    th:text="${answer.marksAwarded + ' / ' + answer.question.marks}">
+
+                    0 / 1
+
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         NO ANSWERS
+    ================================================== -->
+
+    <div
+        class="empty"
+        th:if="${answers == null or #lists.isEmpty(answers)}">
+
+
+        <div class="empty-icon">
+            📝
+        </div>
+
+
+        <h2>
+            No Answers Found
+        </h2>
+
+
+        <p>
+            No answer records were found for this exam attempt.
+        </p>
+
+
+    </div>
+
+
+
+    <!-- =================================================
+         BUTTONS
+    ================================================== -->
+
+    <div class="actions">
+
+
+        <a
+            href="/student/results"
+            class="button button-secondary">
+
+            ← My Results
+
+        </a>
+
+
+        <a
+            th:href="@{/student/result/{id}(id=${result.id})}"
+            class="button button-primary">
+
+            Back to Result →
+
+        </a>
+
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

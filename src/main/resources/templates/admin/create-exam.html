@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Exam | ExamHub</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff 0%,
+                    #f8f7ff 50%,
+                    #f1f5f9 100%
+                );
+
+            color: #172033;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+            width: 100%;
+            max-width: 1050px;
+
+            margin: auto;
+
+            padding: 45px 20px 70px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 900;
+
+            color: #6366f1;
+
+            letter-spacing: 0.5px;
+
+            margin-bottom: 7px;
+        }
+
+        h1 {
+            margin: 0;
+
+            font-size: 34px;
+            line-height: 1.2;
+
+            font-weight: 900;
+
+            letter-spacing: -0.7px;
+        }
+
+        .subtitle {
+            margin-top: 9px;
+
+            color: #64748b;
+
+            font-size: 14px;
+            line-height: 1.5;
+
+            font-weight: 500;
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+
+            padding: 11px 16px;
+
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            border: 1px solid #dfe3f0;
+
+            color: #4f46e5;
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 800;
+
+            transition: all 0.2s ease;
+        }
+
+        .back:hover {
+            transform: translateY(-2px);
+
+            border-color: #a5b4fc;
+
+            box-shadow:
+                0 8px 20px rgba(79, 70, 229, 0.10);
+        }
+
+        /* =========================
+           MAIN CARD
+        ========================= */
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+
+            border: 1px solid #e2e5ef;
+
+            border-radius: 22px;
+
+            padding: 34px;
+
+            box-shadow:
+                0 18px 45px rgba(30, 41, 59, 0.08);
+        }
+
+        /* =========================
+           SECTION TITLE
+        ========================= */
+
+        .section-title {
+            margin: 0 0 25px;
+
+            font-size: 19px;
+
+            font-weight: 900;
+
+            color: #1e293b;
+        }
+
+        /* =========================
+           FORM GRID
+        ========================= */
+
+        .grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 21px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        /* =========================
+           LABELS
+        ========================= */
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #334155;
+
+            font-size: 13px;
+
+            font-weight: 800;
+        }
+
+        /* =========================
+           INPUTS
+        ========================= */
+
+        input,
+        textarea,
+        select {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #d8deea;
+
+            border-radius: 11px;
+
+            outline: none;
+
+            background: #ffffff;
+
+            color: #172033;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        textarea {
+            min-height: 115px;
+
+            resize: vertical;
+
+            line-height: 1.6;
+        }
+
+        input:hover,
+        textarea:hover,
+        select:hover {
+            border-color: #b8c0d2;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+
+            border-color: #6366f1;
+
+            box-shadow:
+                0 0 0 4px rgba(99, 102, 241, 0.10);
+        }
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .actions {
+            margin-top: 30px;
+
+            padding-top: 25px;
+
+            border-top: 1px solid #edf0f5;
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 12px;
+        }
+
+        .btn {
+
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 13px 21px;
+
+            font-size: 13px;
+
+            font-weight: 900;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .cancel {
+
+            background: #eef2f7;
+
+            color: #475569;
+        }
+
+        .cancel:hover {
+
+            background: #e2e8f0;
+
+            box-shadow:
+                0 7px 18px rgba(71, 85, 105, 0.10);
+        }
+
+        .save {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            color: #ffffff;
+
+            box-shadow:
+                0 8px 20px rgba(79, 70, 229, 0.20);
+        }
+
+        .save:hover {
+
+            box-shadow:
+                0 12px 25px rgba(79, 70, 229, 0.30);
+        }
+
+        /* =========================
+           REQUIRED STAR
+        ========================= */
+
+        .required {
+            color: #ef4444;
+            font-weight: 900;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .page {
+                padding: 25px 12px 50px;
+            }
+
+            .header {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 18px;
+            }
+
+            .header .back {
+                width: 100%;
+
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .card {
+                padding: 22px 18px;
+
+                border-radius: 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .section-title {
+                font-size: 17px;
+            }
+
+            input,
+            textarea,
+            select {
+                font-size: 13px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<main class="page">
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <div class="header">
+
+        <div>
+
+            <div class="brand">
+                EXAMHUB ADMIN
+            </div>
+
+            <h1>
+                Create Exam 📝
+            </h1>
+
+            <div class="subtitle">
+                Create a new examination. It will be saved as a draft.
+            </div>
+
+        </div>
+
+
+        <a
+            href="/admin/exams"
+            class="back">
+
+            ← Back to Exams
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================
+         FORM CARD
+    ========================= -->
+
+    <div class="card">
+
+
+        <form
+            method="post"
+            action="/admin/exams/create">
+
+
+            <h2 class="section-title">
+                Exam Information
+            </h2>
+
+
+            <div class="grid">
+
+
+                <!-- TITLE -->
+
+                <div class="full">
+
+                    <label>
+                        Exam Title
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Example: Java Fundamentals"
+                        maxlength="150"
+                        required>
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="full">
+
+                    <label>
+                        Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        placeholder="Enter exam description..."></textarea>
+
+                </div>
+
+
+
+                <!-- INSTRUCTIONS -->
+
+                <div class="full">
+
+                    <label>
+                        Instructions
+                    </label>
+
+                    <textarea
+                        name="instructions"
+                        placeholder="Enter instructions for students..."></textarea>
+
+                </div>
+
+
+
+                <!-- DURATION -->
+
+                <div>
+
+                    <label>
+                        Duration (Minutes)
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        name="durationMinutes"
+                        min="1"
+                        placeholder="30"
+                        required>
+
+                </div>
+
+
+
+                <!-- TOTAL MARKS -->
+
+                <div>
+
+                    <label>
+                        Total Marks
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        name="totalMarks"
+                        min="1"
+                        placeholder="50"
+                        required>
+
+                </div>
+
+
+
+                <!-- PASSING MARKS -->
+
+                <div>
+
+                    <label>
+                        Passing Marks
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        name="passingMarks"
+                        min="0"
+                        placeholder="20"
+                        required>
+
+                </div>
+
+
+
+                <!-- DIFFICULTY -->
+
+                <div>
+
+                    <label>
+                        Difficulty
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        name="difficulty"
+                        required>
+
+                        <option value="EASY">
+                            Easy
+                        </option>
+
+                        <option
+                            value="MEDIUM"
+                            selected>
+                            Medium
+                        </option>
+
+                        <option value="HARD">
+                            Hard
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- CATEGORY -->
+
+                <div>
+
+                    <label>
+                        Category
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        name="categoryId"
+                        required>
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        <option
+                            th:each="category : ${categories}"
+                            th:value="${category.id}"
+                            th:text="${category.name}">
+
+                            Java Development
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- START DATE -->
+
+                <div>
+
+                    <label>
+                        Start Date &amp; Time
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        name="startDate">
+
+                </div>
+
+
+
+                <!-- END DATE -->
+
+                <div>
+
+                    <label>
+                        End Date &amp; Time
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        name="endDate">
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 ACTIONS
+            ========================= -->
+
+            <div class="actions">
+
+
+                <a
+                    href="/admin/exams"
+                    class="btn cancel">
+
+                    Cancel
+
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn save">
+
+                    Save as Draft
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

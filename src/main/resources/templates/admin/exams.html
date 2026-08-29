@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Exams | ExamHub</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff 0%,
+                    #f8f7ff 50%,
+                    #f1f5f9 100%
+                );
+
+            color: #172033;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           PAGE
+        ========================= */
+
+        .page {
+            width: 100%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 45px 20px 70px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .brand {
+            color: #6366f1;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
+        }
+
+        .header-left h1 {
+            margin: 0;
+            font-size: 34px;
+            line-height: 1.2;
+            font-weight: 900;
+            letter-spacing: -0.7px;
+        }
+
+        .subtitle {
+            margin-top: 9px;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 13px 18px;
+
+            border-radius: 11px;
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 900;
+
+            border: none;
+            cursor: pointer;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .primary {
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            color: white;
+
+            box-shadow:
+                0 8px 20px rgba(79, 70, 229, 0.20);
+        }
+
+        .primary:hover {
+            box-shadow:
+                0 12px 26px rgba(79, 70, 229, 0.30);
+        }
+
+        .secondary {
+            background: #ffffff;
+            color: #4f46e5;
+            border: 1px solid #dfe3f0;
+        }
+
+        .secondary:hover {
+            border-color: #a5b4fc;
+
+            box-shadow:
+                0 8px 20px rgba(79, 70, 229, 0.10);
+        }
+
+        /* =========================
+           MAIN CARD
+        ========================= */
+
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+
+            border: 1px solid #e2e5ef;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 18px 45px rgba(30, 41, 59, 0.08);
+        }
+
+        .card-header {
+            padding: 23px 26px;
+
+            border-bottom: 1px solid #edf0f5;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+
+            color: #1e293b;
+
+            font-size: 20px;
+
+            font-weight: 900;
+        }
+
+        .exam-count {
+            padding: 7px 11px;
+
+            background: #eef2ff;
+
+            border-radius: 20px;
+
+            color: #4f46e5;
+
+            font-size: 11px;
+
+            font-weight: 900;
+        }
+
+        /* =========================
+           EXAM LIST
+        ========================= */
+
+        .exam-list {
+            padding: 20px;
+
+            display: grid;
+
+            gap: 16px;
+        }
+
+        .exam {
+
+            position: relative;
+
+            border: 1px solid #e3e8f0;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            background: #ffffff;
+
+            transition:
+                transform 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .exam:hover {
+
+            transform: translateY(-3px);
+
+            border-color: #c7d2fe;
+
+            box-shadow:
+                0 12px 28px rgba(79, 70, 229, 0.08);
+        }
+
+        /* =========================
+           EXAM TOP
+        ========================= */
+
+        .exam-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            gap: 20px;
+        }
+
+        .exam-title {
+
+            margin: 0;
+
+            color: #1e293b;
+
+            font-size: 20px;
+
+            font-weight: 900;
+
+            letter-spacing: -0.3px;
+        }
+
+        .description {
+
+            margin-top: 8px;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            line-height: 1.6;
+
+            max-width: 750px;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 900;
+
+            white-space: nowrap;
+
+            letter-spacing: 0.4px;
+        }
+
+        .draft {
+
+            background: #fff7df;
+
+            border: 1px solid #fde68a;
+
+            color: #a16207;
+        }
+
+        .published {
+
+            background: #ecfdf5;
+
+            border: 1px solid #bbf7d0;
+
+            color: #15803d;
+        }
+
+        .closed {
+
+            background: #f1f5f9;
+
+            border: 1px solid #e2e8f0;
+
+            color: #475569;
+        }
+
+        /* =========================
+           EXAM INFO
+        ========================= */
+
+        .exam-info {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 20px;
+        }
+
+        .info-item {
+
+            padding: 9px 12px;
+
+            background: #f8fafc;
+
+            border: 1px solid #edf0f5;
+
+            border-radius: 9px;
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            font-weight: 600;
+        }
+
+        .info-item strong {
+
+            color: #1e293b;
+
+            font-weight: 900;
+        }
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .actions {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 20px;
+
+            padding-top: 18px;
+
+            border-top: 1px solid #edf0f5;
+        }
+
+        .action {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 9px 13px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            font-weight: 900;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .action:hover {
+
+            transform: translateY(-2px);
+        }
+
+        .view {
+
+            background: #f1f5f9;
+
+            color: #475569;
+        }
+
+        .edit {
+
+            background: #eef2ff;
+
+            color: #4f46e5;
+        }
+
+        .questions {
+
+            background: #f3e8ff;
+
+            color: #7e22ce;
+        }
+
+        .publish {
+
+            background: #ecfdf5;
+
+            color: #15803d;
+        }
+
+        .close {
+
+            background: #fff7df;
+
+            color: #a16207;
+        }
+
+        .delete {
+
+            background: #fff1f2;
+
+            color: #dc2626;
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty {
+
+            padding: 80px 25px;
+
+            text-align: center;
+
+            color: #64748b;
+        }
+
+        .empty-icon {
+
+            width: 65px;
+
+            height: 65px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: 0 auto 16px;
+
+            border-radius: 50%;
+
+            background: #eef2ff;
+
+            font-size: 30px;
+        }
+
+        .empty-title {
+
+            color: #1e293b;
+
+            font-weight: 900;
+
+            font-size: 18px;
+        }
+
+        .empty-text {
+
+            margin-top: 7px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+        .empty .btn {
+
+            margin-top: 20px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .page {
+                padding: 25px 12px 50px;
+            }
+
+            .header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .header-actions {
+
+                width: 100%;
+            }
+
+            .header-actions .btn {
+
+                flex: 1;
+
+                text-align: center;
+            }
+
+            .header-left h1 {
+
+                font-size: 28px;
+            }
+
+            .subtitle {
+
+                font-size: 13px;
+            }
+
+            .card {
+
+                border-radius: 18px;
+            }
+
+            .card-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .exam {
+
+                padding: 18px;
+            }
+
+            .exam-top {
+
+                flex-direction: column;
+            }
+
+            .exam-title {
+
+                font-size: 18px;
+            }
+
+            .actions {
+
+                gap: 7px;
+            }
+
+            .action {
+
+                flex: 1;
+
+                min-width: 100px;
+
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .header-actions {
+
+                flex-direction: column;
+            }
+
+            .header-actions .btn {
+
+                width: 100%;
+            }
+
+            .action {
+
+                min-width: 100%;
+
+                padding: 10px;
+            }
+
+            .exam-info {
+
+                flex-direction: column;
+            }
+
+            .info-item {
+
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<main class="page">
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <div class="header">
+
+
+        <div class="header-left">
+
+
+            <div class="brand">
+                EXAMHUB ADMIN
+            </div>
+
+
+            <h1>
+                Manage Exams 📝
+            </h1>
+
+
+            <div class="subtitle">
+
+                Create, edit, publish and manage your examinations.
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="header-actions">
+
+
+            <a
+                href="/admin/dashboard"
+                class="btn secondary">
+
+                ← Dashboard
+
+            </a>
+
+
+            <a
+                href="/admin/exams/create"
+                class="btn primary">
+
+                + Create Exam
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         MAIN CARD
+    ========================= -->
+
+    <div class="card">
+
+
+        <div class="card-header">
+
+
+            <h2>
+                All Examinations
+            </h2>
+
+
+            <div
+                class="exam-count"
+                th:text="${exams != null ? exams.size() + ' examination(s)' : '0 examinations'}">
+
+                0 examinations
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             EXAM LIST
+        ========================= -->
+
+        <div
+            class="exam-list"
+            th:if="${exams != null and !#lists.isEmpty(exams)}">
+
+
+            <div
+                class="exam"
+                th:each="exam : ${exams}">
+
+
+                <!-- =========================
+                     EXAM TOP
+                ========================= -->
+
+                <div class="exam-top">
+
+
+                    <div>
+
+
+                        <h3
+                            class="exam-title"
+                            th:text="${exam.title}">
+
+                            Java Fundamentals
+
+                        </h3>
+
+
+                        <div
+                            class="description"
+                            th:if="${exam.description != null and !#strings.isEmpty(exam.description)}"
+                            th:text="${exam.description}">
+
+                            Learn Java fundamentals.
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- STATUS -->
+
+                    <div>
+
+
+                        <span
+                            class="status draft"
+                            th:if="${exam.status.name() == 'DRAFT'}">
+
+                            ● DRAFT
+
+                        </span>
+
+
+                        <span
+                            class="status published"
+                            th:if="${exam.status.name() == 'PUBLISHED'}">
+
+                            ● PUBLISHED
+
+                        </span>
+
+
+                        <span
+                            class="status closed"
+                            th:if="${exam.status.name() == 'CLOSED'}">
+
+                            ● CLOSED
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     INFORMATION
+                ========================= -->
+
+                <div class="exam-info">
+
+
+                    <div class="info-item">
+
+                        📚 Category:
+
+                        <strong
+                            th:text="${exam.category != null ? exam.category.name : 'N/A'}">
+
+                            Java
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        ⏱ Duration:
+
+                        <strong
+                            th:text="${exam.durationMinutes + ' min'}">
+
+                            30 min
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        🏆 Marks:
+
+                        <strong
+                            th:text="${exam.totalMarks}">
+
+                            50
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        ✅ Passing:
+
+                        <strong
+                            th:text="${exam.passingMarks}">
+
+                            25
+
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        📈 Difficulty:
+
+                        <strong
+                            th:text="${exam.difficulty}">
+
+                            MEDIUM
+
+                        </strong>
+
+                    </div>
+
+
+                    <div
+                        class="info-item"
+                        th:if="${exam.startDate != null}">
+
+                        🕐 Start:
+
+                        <strong
+                            th:text="${#temporals.format(exam.startDate, 'dd MMM yyyy HH:mm')}">
+
+                            29 Aug 2026 10:00
+
+                        </strong>
+
+                    </div>
+
+
+                    <div
+                        class="info-item"
+                        th:if="${exam.endDate != null}">
+
+                        🕐 End:
+
+                        <strong
+                            th:text="${#temporals.format(exam.endDate, 'dd MMM yyyy HH:mm')}">
+
+                            30 Aug 2026 10:00
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     ACTIONS
+                ========================= -->
+
+                <div class="actions">
+
+
+                    <!-- QUESTIONS -->
+
+                    <a
+                        th:href="@{'/admin/questions/' + ${exam.id}}"
+                        class="action questions">
+
+                        ❓ Questions
+
+                    </a>
+
+
+
+                    <!-- EDIT -->
+
+                    <a
+                        th:href="@{'/admin/exams/edit/' + ${exam.id}}"
+                        class="action edit">
+
+                        ✏️ Edit
+
+                    </a>
+
+
+
+                    <!-- PUBLISH -->
+
+                    <a
+                        th:if="${exam.status.name() == 'DRAFT'}"
+                        th:href="@{'/admin/exams/publish/' + ${exam.id}}"
+                        class="action publish"
+                        onclick="return confirm('Publish this exam?');">
+
+                        🚀 Publish
+
+                    </a>
+
+
+
+                    <!-- CLOSE -->
+
+                    <a
+                        th:if="${exam.status.name() == 'PUBLISHED'}"
+                        th:href="@{'/admin/exams/close/' + ${exam.id}}"
+                        class="action close"
+                        onclick="return confirm('Close this exam?');">
+
+                        🔒 Close
+
+                    </a>
+
+
+
+                    <!-- DELETE -->
+
+                    <a
+                        th:href="@{'/admin/exams/delete/' + ${exam.id}}"
+                        class="action delete"
+                        onclick="return confirm('Are you sure you want to permanently delete this exam?');">
+
+                        🗑 Delete
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             EMPTY STATE
+        ========================= -->
+
+        <div
+            class="empty"
+            th:if="${exams == null or #lists.isEmpty(exams)}">
+
+
+            <div class="empty-icon">
+                📝
+            </div>
+
+
+            <div class="empty-title">
+                No examinations yet
+            </div>
+
+
+            <div class="empty-text">
+                Create your first examination to get started.
+            </div>
+
+
+            <a
+                href="/admin/exams/create"
+                class="btn primary">
+
+                + Create First Exam
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>
