@@ -4,8 +4,9 @@ ExamHub is a web-based online examination management system built with **Spring 
 
 ## 🌐 Live Demo
 
-🚀 **Live Application:**  
-[https://examhub-zou5.onrender.com](https://examhub-z0u5.onrender.com/)
+🚀 **[Open ExamHub Live Demo](https://examhub-z0u5.onrender.com/)**
+
+> ⚠️ ExamHub is a Spring Boot + MySQL application. The live URL requires the Render service and its database to be running; GitHub Pages cannot host this backend application directly.
 
 ## ✨ Features
 
@@ -65,50 +66,66 @@ ExamHub is a web-based online examination management system built with **Spring 
 
 ```bash
 git clone https://github.com/daniyalmansuri111-cpu/ExamHub-Online-Examination-System.git
-```
-2. Open the project
 cd ExamHub-Online-Examination-System
-3. Configure MySQL
+```
+
+### 2. Configure MySQL
 
 Create a MySQL database named:
 
+```text
 examhub
+```
 
 Update your database credentials in:
 
+```text
 src/main/resources/application.properties
+```
 
 Example:
 
+```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/examhub
 spring.datasource.username=root
 spring.datasource.password=your_password
-4. Run the application
+```
+
+### 3. Run the application
 
 Using Maven Wrapper on Windows:
 
+```powershell
 .\mvnw.cmd spring-boot:run
+```
 
 Or build the project:
 
+```powershell
 .\mvnw.cmd clean package
-5. Open in browser
+```
+
+### 4. Open in browser
+
+```text
 http://localhost:8080
-📌 Project Status
+```
 
-✅ Completed
-✅ Spring Boot application
-✅ MySQL database integration
-✅ Authentication and authorization
-✅ Admin and Student modules
-✅ Online examination functionality
-✅ Automatic result evaluation
-✅ Live deployment
+## 📌 Project Status
 
-👨‍💻 Author
-Daniyal Pinjari
+✅ Spring Boot application  
+✅ MySQL database integration  
+✅ Authentication and authorization  
+✅ Admin and Student modules  
+✅ Online examination functionality  
+✅ Automatic result evaluation  
+✅ Docker configuration  
+✅ Render deployment configuration  
 
-GitHub:
-https://github.com/daniyalmansuri111-cpu
+## 👨‍💻 Author
+
+**Daniyal Pinjari**
+
+GitHub: https://github.com/daniyalmansuri111-cpu
 
 ⭐ If you like this project, consider giving it a star on GitHub.
