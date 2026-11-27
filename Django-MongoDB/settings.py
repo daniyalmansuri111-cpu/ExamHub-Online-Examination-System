@@ -10,6 +10,11 @@ if not DEBUG and (len(SECRET_KEY) < 32 or SECRET_KEY.startswith(('local-', 'repl
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 if os.getenv('RENDER_EXTERNAL_HOSTNAME'):
     ALLOWED_HOSTS.append(os.environ['RENDER_EXTERNAL_HOSTNAME'])
+CSRF_TRUSTED_ORIGINS = []
+if os.getenv('CODESPACE_NAME') and os.getenv('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN'):
+    demo_host = os.environ['CODESPACE_NAME'] + '-8000.' + os.environ['GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN']
+    ALLOWED_HOSTS.append(demo_host)
+    CSRF_TRUSTED_ORIGINS.append('https://' + demo_host)
 ROOT_URLCONF = 'urls'
 INSTALLED_APPS = ['django.contrib.staticfiles']
 MIDDLEWARE = ['django.middleware.security.SecurityMiddleware', 'django.contrib.sessions.middleware.SessionMiddleware', 'django.middleware.common.CommonMiddleware', 'django.middleware.csrf.CsrfViewMiddleware', 'django.middleware.clickjacking.XFrameOptionsMiddleware']

@@ -1,0 +1,20 @@
+{
+  "name": "ExamHub private Django demo",
+  "dockerComposeFile": "compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/ExamHub-Online-Examination-System",
+  "forwardPorts": [
+    8000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "ExamHub private demo",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "vscode"
+}

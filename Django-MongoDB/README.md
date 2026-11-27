@@ -2,9 +2,19 @@
 
 Independent implementation alongside the original Java application.
 
-## Demo
-Local demo: http://127.0.0.1:8000/ (after setup).
-Hosted Django demo: not deployed yet. The repository's original Render URL is for the Java version, not this application.
+## Private browser demo (GitHub Codespaces)
+
+[![Open Live Demo in Codespaces](https://img.shields.io/badge/Open%20Live%20Demo-Codespaces-0969da?logo=github)](https://github.com/codespaces/new?repo=1350502880&ref=main)
+
+1. Click the button and create a codespace on the main branch (GitHub sign-in and available Codespaces allowance required).
+2. Wait for initial setup to finish. MongoDB and Django start automatically; no Atlas account or local installation is needed.
+3. Open port 8000 from the **Ports** tab if the browser does not open automatically. Keep its visibility **Private**.
+4. Admin demo login: **admin@example.test** / **ExamHubDemo123!**. These are disposable demo credentials, not production credentials. Register a student account yourself, or use **student@example.test** / **ExamHubStudent123!**.
+5. A sample published exam is included. Try the student exam, then sign in as admin to view the results.
+
+If the server stops, run `bash .devcontainer/start.sh` from the repository root. Data persists in the codespace MongoDB volume until the codespace/volume is deleted. Do not use real student data or make the port public. Codespaces usage may incur charges beyond your allowance.
+
+Local demo: http://127.0.0.1:8000/ (after setup). No public Django deployment is required.
 
 ## Windows setup
 Install Python 3.11+ and MongoDB Community Server, or obtain a MongoDB Atlas connection string. Open this folder in VS Code and run:
@@ -30,4 +40,4 @@ Admin creates a draft exam, adds four-option MCQs, then publishes. Students regi
 Create a **new** Docker web service, connect this repository, set root directory to Django-MongoDB, and health check path to /health/. Set DEBUG=False, SECRET_KEY (random, at least 32 characters), MONGODB_URI (Atlas URI), and MONGODB_DATABASE. Set ALLOWED_HOSTS if using a custom domain. Configure Atlas network access for the hosting service. Create the administrator using python create_admin.py from an environment connected to the same database. Never commit credentials. Once deployed and verified, replace the hosted demo status above with the actual service URL.
 
 ## Verification status
-Source implementation provided; runtime and hosted deployment have not yet been verified. For production add rate limiting, account verification, server-side session revocation, monitoring, backups and comprehensive tests.
+Source and Codespaces startup configuration provided; an actual Codespace launch and end-to-end runtime test have not yet been verified. For production add rate limiting, account verification, server-side session revocation, monitoring, backups and comprehensive tests.

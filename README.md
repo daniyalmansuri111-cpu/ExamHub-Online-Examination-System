@@ -2,7 +2,19 @@
 
 ExamHub is a web-based online examination management system built with **Spring Boot**. It allows administrators to create and manage examinations, questions, students, and results, while students can register, take exams, and view their performance.
 
-## 🌐 Live Demo
+## Private browser demo (GitHub Codespaces)
+
+[![Open Live Demo in Codespaces](https://img.shields.io/badge/Open%20Live%20Demo-Codespaces-0969da?logo=github)](https://github.com/codespaces/new?repo=1350502880&ref=main)
+
+1. Click the button and create a codespace on the main branch (GitHub sign-in and available Codespaces allowance required).
+2. Wait for initial setup to finish. MongoDB and Django start automatically; no Atlas account or local installation is needed.
+3. Open port 8000 from the **Ports** tab if the browser does not open automatically. Keep its visibility **Private**.
+4. Admin demo login: **admin@example.test** / **ExamHubDemo123!**. These are disposable demo credentials, not production credentials. Register a student account yourself, or use **student@example.test** / **ExamHubStudent123!**.
+5. A sample published exam is included. Try the student exam, then sign in as admin to view the results.
+
+If the server stops, run `bash .devcontainer/start.sh` from the repository root. Data persists in the codespace MongoDB volume until the codespace/volume is deleted. Do not use real student data or make the port public. Codespaces usage may incur charges beyond your allowance.
+
+## 🌐 Original Java Live Demo
 
 🚀 **[Open ExamHub Live Demo](https://examhub-z0u5.onrender.com/)**
 
@@ -132,4 +144,4 @@ GitHub: https://github.com/daniyalmansuri111-cpu
 
 ## Python / Django / MongoDB edition
 
-See [Django-MongoDB](Django-MongoDB/README.md) for the independent Python implementation, setup and hosting instructions. The existing live demo above is for the Java edition; the Django edition is not deployed yet.
+See [Django-MongoDB](Django-MongoDB/README.md) for the independent Python implementation, setup and hosting instructions. The existing live demo above is for the Java edition; the Django edition is available through the private Codespaces demo above.
