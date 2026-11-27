@@ -129,3 +129,7 @@ http://localhost:8080
 GitHub: https://github.com/daniyalmansuri111-cpu
 
 ⭐ If you like this project, consider giving it a star on GitHub.
+
+## Python / Django / MongoDB edition
+
+See [Django-MongoDB](Django-MongoDB/README.md) for the independent Python implementation, setup and hosting instructions. The existing live demo above is for the Java edition; the Django edition is not deployed yet.
