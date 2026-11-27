@@ -25,5 +25,6 @@ CSRF_COOKIE_SECURE = not DEBUG
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 TEMPLATES = [{'BACKEND':'django.template.backends.django.DjangoTemplates','DIRS':[BASE_DIR/'templates'],'APP_DIRS':True,'OPTIONS':{'context_processors':['django.template.context_processors.request']}}]
 STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
 USE_TZ = True
 TIME_ZONE = 'Asia/Kolkata'
